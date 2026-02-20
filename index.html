@@ -1,0 +1,2602 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Angular Interview Prep</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #0f0f13;
+      --surface: #1a1a24;
+      --surface-hover: #21212e;
+      --surface-border: #2a2a3a;
+      --text: #e4e4ed;
+      --text-muted: #8888a0;
+      --text-dim: #5c5c72;
+      --accent: #dd0031;
+      --accent-soft: rgba(221, 0, 49, 0.12);
+      --accent-glow: rgba(221, 0, 49, 0.25);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.12);
+      --blue: #60a5fa;
+      --blue-soft: rgba(96, 165, 250, 0.12);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.12);
+      --yellow: #fbbf24;
+      --yellow-soft: rgba(251, 191, 36, 0.12);
+      --orange: #fb923c;
+      --orange-soft: rgba(251, 146, 60, 0.12);
+      --code-bg: #12121a;
+      --radius: 14px;
+      --radius-sm: 8px;
+      --white: #fff;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    :root {
+      color-scheme: dark;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      color: var(--text);
+      text-decoration: none;
+      transform: translateY(-140%);
+      transition: transform 0.2s;
+      z-index: 1000;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    /* ── Hero Header ───────────────────────────── */
+    .hero {
+      position: relative;
+      padding: 56px 24px 40px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 400px;
+      background: radial-gradient(ellipse, var(--accent-glow) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-logo {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 18px;
+      background: var(--accent-soft);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(221, 0, 49, 0.2);
+    }
+
+    .hero-logo svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #fff 0%, #b0b0c8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    /* ── Sticky Search ─────────────────────────── */
+    .search-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 15, 19, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--surface-border);
+      padding: calc(14px + env(safe-area-inset-top, 0px)) 24px 14px;
+      transition: box-shadow 0.3s;
+    }
+
+    .search-bar.scrolled {
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .search-row {
+      max-width: 640px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .search-inner {
+      flex: 1;
+      position: relative;
+    }
+
+    .search-inner label {
+      position: absolute;
+      left: 16px;
+      top: 14px;
+      color: var(--text-dim);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-inner label svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .search-inner textarea {
+      width: 100%;
+      padding: 13px 52px 13px 44px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      resize: none;
+      overflow: hidden;
+      min-height: 46px;
+      max-height: 180px;
+      line-height: 1.5;
+      display: block;
+      field-sizing: content;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .clear-button {
+      height: 46px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1px solid var(--surface-border);
+      background: var(--surface);
+      color: var(--text-dim);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      transition: border-color 0.25s, color 0.25s, background 0.25s, transform 0.15s;
+      white-space: nowrap;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .clear-button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+      transform: scale(1.03);
+    }
+
+    .clear-button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .mic-button {
+      position: absolute;
+      right: 8px;
+      top: 7px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--surface-border);
+      background: var(--surface);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.25s, color 0.25s, box-shadow 0.25s, background 0.25s, transform 0.15s;
+      z-index: 2;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .clear-button:focus-visible,
+    .mic-button:focus-visible {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .mic-button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+      transform: scale(1.08);
+    }
+
+    .mic-button.listening {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      animation: mic-pulse 1.2s ease-in-out infinite;
+    }
+
+    @keyframes mic-pulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(221, 0, 49, 0.5);
+      }
+
+      50% {
+        box-shadow: 0 0 0 10px rgba(221, 0, 49, 0);
+      }
+    }
+
+    .mic-button:disabled {
+      cursor: not-allowed;
+      opacity: 0.4;
+      box-shadow: none;
+      animation: none;
+    }
+
+    .search-inner textarea::placeholder {
+      color: var(--text-dim);
+    }
+
+    .search-inner textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .listening-badge {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.73rem;
+      color: var(--accent);
+      font-weight: 600;
+      padding: 3px 10px;
+      background: var(--accent-soft);
+      border-radius: 20px;
+      margin-top: 6px;
+      max-width: 640px;
+      margin-left: auto;
+      margin-right: auto;
+      width: fit-content;
+    }
+
+    .listening-badge.active {
+      display: inline-flex;
+    }
+
+    .listening-badge .dot {
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: blink-dot 1s ease-in-out infinite;
+    }
+
+    @keyframes blink-dot {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.2;
+      }
+    }
+
+    .search-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 640px;
+      margin: 10px auto 0;
+      font-size: 0.75rem;
+      color: var(--text-dim);
+    }
+
+    .search-status {
+      max-width: 640px;
+      margin: 6px auto 0;
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      min-height: 16px;
+    }
+
+    .search-meta .count span {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .search-meta .hint kbd {
+      display: inline-block;
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-family: inherit;
+      font-size: 0.7rem;
+      margin: 0 2px;
+    }
+
+    /* ── Topics Grid ───────────────────────────── */
+    .topics-section {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 28px 20px 80px;
+    }
+
+    /* ── Card ───────────────────────────────────── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      overflow: hidden;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      border-color: #3a3a4e;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    .card.open {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent-soft), 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      padding: 18px 22px;
+      cursor: pointer;
+      user-select: none;
+      gap: 14px;
+      transition: background 0.15s;
+      width: 100%;
+      text-align: left;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font-family: inherit;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .card-header:focus-visible {
+      outline: none;
+      box-shadow: inset 0 0 0 2px var(--accent);
+    }
+
+    .card-header:hover {
+      background: var(--surface-hover);
+    }
+
+    .topic-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .card-header-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .topic-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .topic-definition {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      display: -webkit-box;
+      line-clamp: 2;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .badge-interview {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .chevron {
+      width: 20px;
+      height: 20px;
+      color: var(--text-dim);
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s;
+      flex-shrink: 0;
+    }
+
+    .card.open .chevron {
+      transform: rotate(180deg);
+      color: var(--accent);
+    }
+
+    /* ── Card Body ─────────────────────────────── */
+    .card-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .card.open .card-body {
+      max-height: 8000px;
+    }
+
+    .card-body-inner {
+      padding: 0 22px 24px;
+      border-top: 1px solid var(--surface-border);
+    }
+
+    /* ── Definition Block ─────────────────────── */
+    .definition-block {
+      margin-top: 20px;
+      padding: 18px 20px;
+      background: rgba(221, 0, 49, 0.05);
+      border: 1px solid rgba(221, 0, 49, 0.12);
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--accent);
+    }
+
+    .definition-block .def-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .definition-block .def-text {
+      font-size: 0.9rem;
+      line-height: 1.75;
+      color: var(--text);
+    }
+
+    /* ── Q&A Section ──────────────────────────── */
+    .qna-section {
+      margin-top: 20px;
+    }
+
+    .qna-section-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-dim);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--surface-border);
+    }
+
+    .qna-item {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: var(--radius-sm);
+      margin-bottom: 12px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .qna-item:hover {
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .qna-question-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.02);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .qna-tag {
+      flex-shrink: 0;
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-top: 1px;
+    }
+
+    .qna-tag.tag-why {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .qna-tag.tag-how {
+      background: var(--purple-soft);
+      color: var(--purple);
+    }
+
+    .qna-tag.tag-when {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .qna-tag.tag-scenario {
+      background: var(--orange-soft);
+      color: var(--orange);
+    }
+
+    .qna-question-text {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.5;
+    }
+
+    .qna-answer-row {
+      padding: 14px 16px 16px;
+    }
+
+    .qna-answer-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+    }
+
+    .qna-answer-text {
+      font-size: 0.86rem;
+      line-height: 1.8;
+      color: var(--text);
+    }
+
+    /* ── Fields Grid (Code, Best Answer, Advanced) ── */
+    .fields-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    .field {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 8px;
+    }
+
+    .field-label .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .field-value {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: var(--white);
+    }
+
+    .field-value strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Code block */
+    .field-code {
+      background: var(--code-bg);
+      border: 1px solid var(--surface-border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid var(--surface-border);
+    }
+
+    .code-header span {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .code-header .dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .code-header .dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--surface-border);
+    }
+
+    .code-header .dots span:first-child {
+      background: #ff5f57;
+    }
+
+    .code-header .dots span:nth-child(2) {
+      background: #febc2e;
+    }
+
+    .code-header .dots span:last-child {
+      background: #28c840;
+    }
+
+    .field-code pre {
+      padding: 16px 18px;
+      overflow-x: auto;
+      font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+      font-size: 0.8rem;
+      line-height: 1.65;
+      color: #cdd6f4;
+      tab-size: 2;
+    }
+
+    .field-code pre code {
+      font-family: inherit;
+    }
+
+    /* Syntax highlighting (basic) */
+    .kw {
+      color: #c678dd;
+    }
+
+    .str {
+      color: #98c379;
+    }
+
+    .cm {
+      color: #5c6370;
+      font-style: italic;
+    }
+
+    .fn {
+      color: #61afef;
+    }
+
+    .dc {
+      color: #e5c07b;
+    }
+
+    .nr {
+      color: #d19a66;
+    }
+
+    /* ── No Results ────────────────────────────── */
+    .no-results {
+      text-align: center;
+      padding: 80px 24px;
+    }
+
+    .no-results-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 18px;
+      background: var(--surface);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--surface-border);
+    }
+
+    .no-results-icon svg {
+      width: 28px;
+      height: 28px;
+      color: var(--text-dim);
+    }
+
+    .no-results h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .no-results p {
+      font-size: 0.85rem;
+      color: var(--text-dim);
+    }
+
+    /* ── Responsive ────────────────────────────── */
+    @media (max-width: 640px) {
+      .hero {
+        padding: 40px 20px 28px;
+      }
+
+      .hero h1 {
+        font-size: 1.5rem;
+      }
+
+      .fields-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .search-bar {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .search-row {
+        flex-direction: column;
+      }
+
+      .clear-button {
+        width: 100%;
+        height: 44px;
+      }
+
+      .search-inner textarea {
+        min-height: 44px;
+      }
+
+      .search-meta {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .search-meta .hint {
+        display: none;
+      }
+
+      .card-header {
+        padding: 14px 16px;
+      }
+
+      .card-body-inner {
+        padding: 0 16px 20px;
+      }
+
+      .badge-interview {
+        display: none;
+      }
+
+      .topic-definition {
+        line-clamp: 1;
+        -webkit-line-clamp: 1;
+      }
+
+      .qna-question-row {
+        flex-direction: column;
+        gap: 6px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+
+    /* ── Scrollbar ─────────────────────────────── */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--surface-border);
+      border-radius: 3px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--text-dim);
+    }
+
+    /* ── Footer ────────────────────────────────── */
+    .footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      border-top: 1px solid var(--surface-border);
+      max-width: 880px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+
+<body>
+
+  <a class="skip-link" href="#topics-container">Skip to topics</a>
+
+  <!-- Sticky Search -->
+  <div class="search-bar" id="searchBar" role="search" aria-label="Search topics">
+    <div class="search-row">
+      <div class="search-inner">
+        <label for="search-input">
+          <span class="sr-only">Search</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </label>
+        <textarea id="search-input" rows="1" placeholder="Search topics, concepts, or keywords..." autocomplete="off"
+          spellcheck="false" autocapitalize="none" autocorrect="off" inputmode="search" enterkeyhint="search"
+          aria-describedby="search-hint"></textarea>
+        <button class="mic-button" id="mic-button" type="button" aria-label="Voice search" title="Voice search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M12 1a3 3 0 0 1 3 3v7a3 3 0 0 1-6 0V4a3 3 0 0 1 3-3z"></path>
+            <path d="M19 11a7 7 0 0 1-14 0"></path>
+            <line x1="12" y1="18" x2="12" y2="23"></line>
+            <line x1="8" y1="23" x2="16" y2="23"></line>
+          </svg>
+        </button>
+      </div>
+      <button class="clear-button" id="clear-button" type="button" aria-label="Clear" title="Clear">Clear</button>
+    </div>
+    <div class="search-meta">
+      <div class="count" id="results-count" aria-live="polite" aria-atomic="true"></div>
+      <div class="hint" id="search-hint"><kbd>/</kbd> to focus</div>
+    </div>
+    <div class="listening-badge" id="listening-badge"><span class="dot"></span> <span
+        id="listening-label">Listening...</span></div>
+    <div class="search-status" id="speech-status" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- Topics -->
+  <div class="topics-section" id="topics-container"></div>
+
+  <div class="footer">Angular Interview Prep &mdash; All topics in one place</div>
+
+  <script>
+    const angularTopics = [
+      {
+        topic: "Dependency Injection",
+        definition: "Dependency Injection is a design pattern where Angular automatically provides the required services and objects to a class, instead of that class creating them on its own. Think of it like ordering food at a restaurant - you just ask and it comes to your table, you don't go to the kitchen yourself.",
+        qna: [
+          {
+            tag: "why",
+            q: "Why do we use Dependency Injection in Angular?",
+            a: "See, we use DI because it makes our code clean and easy to manage. Without DI, every component will create its own service instance - that means duplicate objects, more memory, and testing becomes a big headache. With DI, Angular handles everything - it creates the service once, shares it wherever needed, and during testing we can easily put a mock service. It keeps our code loosely coupled, meaning components don't depend directly on each other."
+          },
+          {
+            tag: "how",
+            q: "How does Dependency Injection actually work in Angular?",
+            a: "So basically, Angular maintains something called an injector tree. When you write a service in the constructor of a component, Angular sees - 'ok this component needs this service'. Then it searches in the injector hierarchy - first at component level, then module level, then root level. If an existing instance is there, it gives that only. If not, it creates a new one. When you use providedIn: 'root', one single instance is created for the whole application - this we call singleton."
+          },
+          {
+            tag: "when",
+            q: "When should we use Dependency Injection?",
+            a: "Use DI whenever you need to share data or logic between multiple components. Like if you have a UserService that fetches user data from API - instead of writing same API call in every component, just create one service and inject it wherever needed. Also whenever you want to write unit tests, DI makes it easy because you can mock the dependencies. Basically, any time you need a service, HTTP client, or any shared functionality - DI is the way to go."
+          },
+          {
+            tag: "scenario",
+            q: "You are building an e-commerce app and multiple components need to access the shopping cart data. How will you handle this?",
+            a: "Simple - I will create a CartService with providedIn: 'root' so it becomes a singleton. This service will have the cart items array and methods like addToCart(), removeFromCart(), and getTotal(). Then I inject this service in ProductComponent, CartComponent, HeaderComponent - wherever cart data is needed. Since it is singleton, all components share the same data. If one component adds an item, the other component sees it automatically."
+          },
+          {
+            tag: "scenario",
+            q: "Your team wants different logging behaviour in development and production. How to do with DI?",
+            a: "I will create a LoggerService interface and two implementations - DevLogger which prints everything to console, and ProdLogger which sends logs to the server. Then using useClass provider, in dev environment I provide DevLogger, in production I provide ProdLogger. Components just inject LoggerService and they don't even know which one is running behind. This is the power of DI - swap implementation without touching component code at all."
+          },
+          {
+            tag: "how",
+            q: "How do you inject a value that is not a class, like a config string?",
+            a: "Here we use InjectionToken. I create an InjectionToken like API_URL and provide it with useValue. Then in the constructor I inject it using @Inject(API_URL). This keeps the config clean and type-safe. It is very common for base URLs or feature flags."
+          },
+          {
+            tag: "scenario",
+            q: "You want a new service instance for every component, not a singleton. What will you do?",
+            a: "In that case, I will provide the service at component level using the providers array in @Component. Then Angular creates a fresh instance for each component. This is useful when state should be isolated per component."
+          }
+        ],
+        basic_code: "@Injectable({ providedIn: 'root' })\nexport class UserService {\n  getUsers() {\n    return ['Alice', 'Bob'];\n  }\n}\n\n@Component({\n  selector: 'app-user-list',\n  template: '<ul><li *ngFor=\"let u of users\">{{ u }}</li></ul>'\n})\nexport class UserListComponent {\n  users: string[];\n\n  constructor(private userService: UserService) {\n    this.users = this.userService.getUsers();\n  }\n}",
+        best_interview_answer: "Dependency Injection in Angular is a mechanism where the framework provides class dependencies automatically through the constructor. It promotes loose coupling, reusability, and testability. Angular uses a hierarchical injector system, and services are typically provided at the root level using providedIn: 'root' for singleton behavior.",
+        advanced_point: "Angular supports hierarchical injectors. A component-level provider creates a new instance per component, while 'providedIn: root' creates a singleton. You can also use InjectionToken for non-class dependencies and useFactory for dynamic provider creation."
+      },
+      {
+        topic: "RxJS",
+        definition: "RxJS is a library for handling asynchronous data streams using Observables. In Angular, it is used everywhere - HTTP calls, form changes, router events. Think of it like a water pipe - data flows through it and you can filter, transform, or combine it on the way.",
+        qna: [
+          {
+            tag: "why",
+            q: "Why do we use RxJS in Angular?",
+            a: "We use RxJS because in real applications, there are lots of async operations happening - API calls, user events, timers, WebSocket messages. RxJS gives us a clean and declarative way to handle all of this using Observables and operators. Instead of callback hell or complex promise chains, we write clean code that is easy to read and maintain. Angular itself uses RxJS internally for HTTP, forms, and routing."
+          },
+          {
+            tag: "how",
+            q: "How does RxJS work in Angular?",
+            a: "In RxJS, everything starts with an Observable - it is like a stream that emits values over time. You subscribe to it to receive values. Between creating and subscribing, you can use operators like map, filter, switchMap to transform the data. Important thing is - always unsubscribe when component destroys, otherwise memory leak will happen. In Angular, you can use the async pipe in template which handles subscribe and unsubscribe automatically - very convenient."
+          },
+          {
+            tag: "when",
+            q: "When should we use RxJS?",
+            a: "Use RxJS whenever you deal with async data - HTTP requests, form valueChanges, route parameter changes, WebSocket connections. Also use when you need to combine multiple data sources, debounce user input like search, or handle complex event sequences. If it is just a simple one-time data fetch, even Promise can work, but for streams and complex async operations - RxJS is the way to go."
+          },
+          {
+            tag: "scenario",
+            q: "You have a search input and need to call API as user types, but without making too many API requests. How?",
+            a: "I will use RxJS operators for this. First, I take the input valueChanges observable. Then I apply debounceTime(300) so API is called only after user stops typing for 300ms. Then distinctUntilChanged() so if same text is there, no duplicate call happens. Then switchMap() to cancel previous API request when new one comes. This way, we get efficient search with no unnecessary API calls and no race condition issues."
+          },
+          {
+            tag: "scenario",
+            q: "You need to show data that combines user profile from one API and user orders from another API. How?",
+            a: "I will use forkJoin operator. It takes multiple observables and waits for all of them to complete, then gives all results together as an array. So I call userProfile$ and userOrders$ in forkJoin, and when both complete, I get both results at same time. If one API should not block the other and they keep emitting, I can use combineLatest instead. For error handling, I add catchError on each observable so one failure doesn't break the other."
+          },
+          {
+            tag: "how",
+            q: "How do you handle errors in RxJS without breaking the stream?",
+            a: "I use catchError inside the pipe. It lets me return a safe fallback value or another observable so the stream keeps working. For HTTP calls, I usually show a message and return of([]) so UI stays stable."
+          },
+          {
+            tag: "scenario",
+            q: "You call an API that fails sometimes. How will you retry safely?",
+            a: "I will use retry or retryWhen. With retry(2), it will try two more times before failing. If I need delay, I use retryWhen with delay or timer. This gives smoother user experience for temporary network issues."
+          }
+        ],
+        basic_code: "import { Component, OnInit, OnDestroy } from '@angular/core';\nimport { HttpClient } from '@angular/common/http';\nimport { Subscription } from 'rxjs';\nimport { map, filter } from 'rxjs/operators';\n\n@Component({\n  selector: 'app-posts',\n  template: '<div *ngFor=\"let p of posts\">{{ p.title }}</div>'\n})\nexport class PostsComponent implements OnInit, OnDestroy {\n  posts: any[] = [];\n  private sub!: Subscription;\n\n  constructor(private http: HttpClient) {}\n\n  ngOnInit() {\n    this.sub = this.http.get<any[]>('/api/posts')\n      .pipe(\n        map(posts => posts.filter(p => p.published))\n      )\n      .subscribe(data => this.posts = data);\n  }\n\n  ngOnDestroy() {\n    this.sub.unsubscribe();\n  }\n}",
+        best_interview_answer: "RxJS is a reactive programming library used extensively in Angular for handling async operations like HTTP calls, form events, and route changes. It uses Observables to emit data streams and operators like map, switchMap, and filter to transform data. Proper subscription management is essential to avoid memory leaks.",
+        advanced_point: "Use Subject variants like BehaviorSubject for state management and ReplaySubject for late subscribers. The switchMap operator is critical for search/typeahead to cancel previous HTTP requests. Combine takeUntil with a destroy$ subject pattern for clean bulk unsubscriptions."
+      },
+      {
+        topic: "Lifecycle Hooks",
+        definition: "Lifecycle Hooks are special methods that Angular calls at specific moments of a component's life - from creation to destruction. They let you run your custom logic at the right time, like initializing data when component loads or cleaning up resources when it is removed from the page.",
+        qna: [
+          {
+            tag: "why",
+            q: "Why do we use Lifecycle Hooks?",
+            a: "We use lifecycle hooks because we need to do things at specific moments. Like when component is created, we want to fetch data from API - so we use ngOnInit. When input property changes from parent, we need to react to it - so we use ngOnChanges. When component is removed from DOM, we need to unsubscribe from observables and clear timers - so we use ngOnDestroy. Without these hooks, we won't know the right time to do these operations."
+          },
+          {
+            tag: "how",
+            q: "How do Lifecycle Hooks work in Angular?",
+            a: "Angular creates a component and then calls hooks in a specific order. First constructor runs (but don't put logic here, it is just for DI). Then ngOnChanges if inputs exist, then ngOnInit where you do initialization. Then ngDoCheck, ngAfterContentInit, ngAfterContentChecked, ngAfterViewInit, ngAfterViewChecked - these run during rendering. On every change detection cycle, some hooks run again. Finally when component is removed, ngOnDestroy is called for cleanup."
+          },
+          {
+            tag: "when",
+            q: "When should we use which Lifecycle Hook?",
+            a: "Use ngOnInit for component initialization - API calls, setting up data. Use ngOnChanges when you need to react to @Input property changes from parent component. Use ngOnDestroy for cleanup - unsubscribing observables, clearing setInterval, removing event listeners. Use ngAfterViewInit when you need to access child elements using @ViewChild. Each hook has its own purpose and right timing."
+          },
+          {
+            tag: "scenario",
+            q: "Your component receives a userId input and needs to fetch user data whenever the ID changes. Which hook will you use?",
+            a: "I will use ngOnChanges hook. This hook receives a SimpleChanges object that tells me which input changed and what was the previous and current value. So whenever parent passes a new userId, ngOnChanges fires, I check if userId actually changed, and if yes, I call the API to fetch new user data. I can also compare previousValue and currentValue to avoid unnecessary API calls if the value hasn't really changed."
+          },
+          {
+            tag: "scenario",
+            q: "You have a component with setInterval and WebSocket subscription. User navigates away from the page. What happens?",
+            a: "If we don't handle this, it will cause memory leak - setInterval keeps running and WebSocket keeps receiving data even after component is gone from the screen. The solution is to use ngOnDestroy hook. Inside ngOnDestroy, I call clearInterval() for the timer and .unsubscribe() for the WebSocket subscription. This is very important in Angular - always clean up in ngOnDestroy. If you forget, your application will slow down over time and eventually may crash."
+          },
+          {
+            tag: "how",
+            q: "What is the difference between constructor and ngOnInit?",
+            a: "Constructor is only for DI and basic setup. Angular can call it even before inputs are ready. ngOnInit is the safe place to run initialization logic like API calls because inputs are set and component is fully created."
+          },
+          {
+            tag: "when",
+            q: "When should you use ngAfterViewInit?",
+            a: "Use ngAfterViewInit when you need to access template elements or child components using @ViewChild. At this stage the view is ready, so you can safely read DOM properties or call child methods."
+          }
+        ],
+        basic_code: "import { Component, Input, OnInit, OnChanges,\n         OnDestroy, SimpleChanges } from '@angular/core';\n\n@Component({\n  selector: 'app-profile',\n  template: '<h2>{{ name }}</h2>'\n})\nexport class ProfileComponent\n  implements OnInit, OnChanges, OnDestroy {\n\n  @Input() name!: string;\n\n  ngOnChanges(changes: SimpleChanges) {\n    console.log('Input changed:', changes);\n  }\n\n  ngOnInit() {\n    console.log('Component initialized');\n  }\n\n  ngOnDestroy() {\n    console.log('Component destroyed - cleanup here');\n  }\n}",
+        best_interview_answer: "Angular lifecycle hooks are methods invoked at specific stages of a component's lifecycle. The most commonly used are ngOnInit for initialization, ngOnChanges to react to input property changes, and ngOnDestroy for cleanup. They execute in a defined order starting from ngOnChanges through to ngOnDestroy.",
+        advanced_point: "ngDoCheck gives you full control over custom change detection. ngAfterViewInit is essential for accessing ViewChild references. Avoid heavy logic in ngAfterViewChecked as it runs after every change detection cycle and can cause performance issues."
+      },
+      {
+        topic: "Routing",
+        definition: "Routing in Angular allows you to navigate between different pages or views in a Single Page Application without a full page reload. The URL changes, the component changes, but the page doesn't refresh - giving a smooth, app-like experience to the user.",
+        qna: [
+          {
+            tag: "why",
+            q: "Why do we use Routing in Angular?",
+            a: "We use routing to build a multi-page experience in a single page app. Without routing, everything will be on one page which is not practical at all. Routing gives us proper URLs for each page, browser back/forward button support, lazy loading to load features on demand, and guards to protect certain pages. It also helps in bookmarking and sharing specific pages of the application."
+          },
+          {
+            tag: "how",
+            q: "How does Routing work in Angular?",
+            a: "When URL changes, Angular Router looks at the routes configuration array and finds which path matches. Then it runs the guards if any are there, resolves data if configured, and finally loads the matching component inside the <router-outlet> tag. It supports child routes for nested layouts, wildcard route for 404 pages, and lazy loading using loadComponent or loadChildren. All this happens without any page reload - that is the beauty of SPA."
+          },
+          {
+            tag: "when",
+            q: "When should we use Routing?",
+            a: "Use routing whenever your app has multiple pages or views. Like in an e-commerce app - home page, product listing, product detail, cart, checkout - all these need separate routes. Also use routing when you want lazy loading to improve initial load time. Use route parameters when you need dynamic URLs like /product/123. Basically any app with more than one view needs routing."
+          },
+          {
+            tag: "scenario",
+            q: "Your app has an admin section that only admins should access, and it has lots of components. How you configure routing?",
+            a: "I will create a separate admin route with lazy loading using loadChildren that loads the admin module on demand. Then I put canActivate guard that checks if user is logged in and has admin role. If not admin, the guard redirects to login or unauthorized page. Also since it is lazy loaded, non-admin users don't even download the admin code - saving bandwidth and keeping things secure. Double benefit!"
+          },
+          {
+            tag: "scenario",
+            q: "User is filling a long form and accidentally clicks the back button. How to prevent data loss?",
+            a: "I will use CanDeactivate guard on that route. This guard checks if user has unsaved changes by looking at form.dirty. If there are unsaved changes, it shows a confirmation dialog - 'You have unsaved changes. Are you sure you want to leave?' If user clicks Stay, navigation is cancelled and they remain on the page. If user clicks Leave, navigation proceeds normally. This way, user doesn't accidentally lose their form data."
+          },
+          {
+            tag: "how",
+            q: "How do you read route parameters in a component?",
+            a: "I use ActivatedRoute. For one-time read I use snapshot.paramMap.get('id'). For changes I subscribe to paramMap or use the params observable with async pipe. This is very common for /product/:id style routes."
+          },
+          {
+            tag: "scenario",
+            q: "Your app has many lazy modules and you want faster next navigation. What will you do?",
+            a: "I will use a preloading strategy like PreloadAllModules. It loads lazy modules in the background after the first page is ready. So the next navigation feels much faster without increasing initial load time too much."
+          }
+        ],
+        basic_code: "// app.routes.ts\nimport { Routes } from '@angular/router';\nimport { HomeComponent } from './home.component';\nimport { AboutComponent } from './about.component';\n\nexport const routes: Routes = [\n  { path: '', component: HomeComponent },\n  { path: 'about', component: AboutComponent },\n  {\n    path: 'products',\n    loadComponent: () =>\n      import('./products.component')\n        .then(m => m.ProductsComponent)\n  },\n  { path: '**', redirectTo: '' }\n];\n\n// app.component.ts\n@Component({\n  template: `\n    <nav>\n      <a routerLink=\"/\">Home</a>\n      <a routerLink=\"/about\">About</a>\n    </nav>\n    <router-outlet></router-outlet>\n  `\n})\nexport class AppComponent {}",
+        best_interview_answer: "Angular Router maps URL paths to components in a route configuration. It renders matched components inside router-outlet without page reloads. It supports lazy loading with loadChildren or loadComponent, route guards for access control, route parameters, child routes, and wildcard routes for 404 handling.",
+        advanced_point: "Use lazy loading with loadChildren to split your app into feature bundles loaded on demand. Preloading strategies like PreloadAllModules can load lazy modules in the background. Route resolvers fetch data before navigation completes, and CanDeactivate guards prevent accidental navigation away from unsaved forms."
+      },
+      {
+        topic: "Signals (Angular 17)",
+        definition: "Signals are a new way to handle reactive state in Angular 17+. A Signal is basically a wrapper around a value that tells Angular exactly when the value changes, so Angular updates only that specific part of the UI - no unnecessary checking of the entire component tree.",
+        qna: [
+          {
+            tag: "why",
+            q: "Why do we use Signals in Angular?",
+            a: "We use Signals because they make state management much simpler and more performant. Before Signals, Angular used Zone.js to detect changes which checks the entire component tree - even components that didn't change at all. Signals are more precise - they tell Angular exactly what changed, so only that specific template binding updates. The code also becomes much easier to read and understand compared to complex RxJS chains."
+          },
+          {
+            tag: "how",
+            q: "How do Signals work in Angular?",
+            a: "A Signal holds a value. When you read it in template using count(), Angular tracks that this template depends on this signal. When you update the signal using set() or update(), Angular knows exactly which parts of UI need to re-render - nothing extra. Computed signals are like formulas - they derive value from other signals and auto-update whenever dependencies change. Effects run side-effect logic whenever the signals they read change. Everything is synchronous and predictable."
+          },
+          {
+            tag: "when",
+            q: "When should we use Signals?",
+            a: "Use Signals whenever you have component state that changes and affects the template. Like counters, form state, toggle flags, filtered lists - all are good candidates for signals. Use computed() when one value depends on another value. Use effect() when you need to do something like logging or saving to localStorage whenever a signal changes. Angular is moving towards Signals as the primary reactivity model, so it is good to start using them now."
+          },
+          {
+            tag: "scenario",
+            q: "You have a product list and a search filter. When user types in the filter, the list should update instantly. How with Signals?",
+            a: "I will create a signal for the filter text and another signal for the full product list. Then I create a computed signal called filteredProducts that reads both signals and returns the filtered array. When user types in the search box, I update the filter signal, the computed signal automatically recalculates, and the template shows the updated list. No manual subscription needed, no memory leak worry, no unsubscribe hassle. Clean and simple."
+          },
+          {
+            tag: "scenario",
+            q: "You want to save user preferences to localStorage whenever they change anywhere in the app. How with Signals?",
+            a: "I will store user preferences in a signal inside a shared service. Then I create an effect() that reads the preferences signal and saves it to localStorage. Now whenever the preferences signal changes from anywhere in the app, the effect automatically runs and saves to localStorage. No need to manually call a save function everywhere. The effect tracks which signals it reads and re-runs whenever any of them change - very elegant solution."
+          },
+          {
+            tag: "how",
+            q: "How do Signals work with RxJS streams?",
+            a: "Angular provides toSignal() and toObservable() to bridge both worlds. If I have an RxJS stream, I can convert it to a signal using toSignal and use it in template. If I need an observable, I can convert a signal back using toObservable."
+          },
+          {
+            tag: "when",
+            q: "When would you still use RxJS instead of Signals?",
+            a: "If I need complex async flows, multiple streams, or operators like debounce and retry, RxJS is still very strong. Signals are great for local UI state, but RxJS is still best for streams and async workflows."
+          }
+        ],
+        basic_code: "import { Component, signal, computed, effect } from '@angular/core';\n\n@Component({\n  selector: 'app-counter',\n  standalone: true,\n  template: `\n    <p>Count: {{ count() }}</p>\n    <p>Double: {{ doubleCount() }}</p>\n    <button (click)=\"increment()\">+1</button>\n    <button (click)=\"reset()\">Reset</button>\n  `\n})\nexport class CounterComponent {\n  count = signal(0);\n  doubleCount = computed(() => this.count() * 2);\n\n  constructor() {\n    effect(() => {\n      console.log('Count changed to:', this.count());\n    });\n  }\n\n  increment() {\n    this.count.update(v => v + 1);\n  }\n\n  reset() {\n    this.count.set(0);\n  }\n}",
+        best_interview_answer: "Signals are a reactive primitive in Angular 17 that wrap a value and notify dependents when it changes. They enable fine-grained reactivity, meaning Angular updates only the parts of the DOM that depend on the changed signal. This eliminates unnecessary change detection runs and works toward a Zone.js-free future. Computed signals derive values reactively, and effects handle side effects.",
+        advanced_point: "Signals pave the way for zoneless Angular applications. Signal-based inputs with input() and model() replace traditional @Input decorators. toSignal() and toObservable() bridge Signals with RxJS. The long-term vision is signal-based components where change detection is fully granular at the template binding level."
+      },
+      {
+        topic: "Change Detection",
+        definition: "Change Detection is Angular's process of checking whether the component data has changed and then updating the DOM accordingly. By default, Angular checks every component on every async event - but you can optimize this using the OnPush strategy to skip unnecessary checks.",
+        qna: [
+          {
+            tag: "why",
+            q: "Why is it important to understand Change Detection?",
+            a: "We need to understand change detection because it directly impacts app performance. By default, Angular checks the entire component tree on every click, every API response, every setTimeout. In a small app this is fine, but in a large app with hundreds of components, this can make the app very slow. Understanding change detection helps us optimize using OnPush strategy and reduce unnecessary checks. It is one of the most asked interview topics also."
+          },
+          {
+            tag: "how",
+            q: "How does Change Detection work in Angular?",
+            a: "Angular uses Zone.js library that patches all async APIs - events, setTimeout, HTTP calls. Whenever any async operation completes, Zone.js tells Angular 'something happened, check for changes'. Then Angular starts from the root component and goes top-down, comparing current template values with previous values. If something changed, it updates the DOM. With OnPush strategy, Angular skips a component unless its @Input reference changes or an event fires from inside that component."
+          },
+          {
+            tag: "when",
+            q: "When should we optimize Change Detection?",
+            a: "Change detection itself always runs - the question is when to optimize it. Use OnPush strategy when your component receives data through @Input and you follow immutable data patterns. Use it for list items, presentational components, and any component that doesn't need to check on every single event. If your app is feeling slow and you see unnecessary renders in the profiler, that is when you should seriously think about OnPush."
+          },
+          {
+            tag: "scenario",
+            q: "Your app shows a list of 500 items and it feels laggy while scrolling. How do you optimize?",
+            a: "First, I will put OnPush change detection on the list item component. This means each item only re-checks when its input data changes by reference. Then I make sure parent sends a new object reference using spread operator only for changed items, not the entire list. I also use trackBy in *ngFor so Angular reuses DOM elements instead of recreating them. If still slow, I add virtual scrolling using CDK ScrollingModule that renders only the visible items on screen."
+          },
+          {
+            tag: "scenario",
+            q: "You are using OnPush strategy but data coming from a service subscription is not updating the UI. Why?",
+            a: "This is a very classic issue with OnPush! When data comes from a service subscription and not from @Input, Angular doesn't know about the change. Three solutions: First option - use async pipe in the template because it automatically triggers change detection. Second option - inject ChangeDetectorRef and call markForCheck() after receiving data. Third option - convert to Signals which work naturally with change detection. Best practice is to use the async pipe because it also handles unsubscribe automatically."
+          },
+          {
+            tag: "how",
+            q: "How does OnPush detect changes?",
+            a: "OnPush checks a component only when an @Input reference changes, when an event happens inside the component, or when you manually call markForCheck(). So we should use immutable data and update objects by creating a new reference."
+          },
+          {
+            tag: "scenario",
+            q: "You update data inside a setTimeout and UI is not updating with OnPush. What will you do?",
+            a: "I will inject ChangeDetectorRef and call markForCheck() after the update. Another clean way is to use async pipe or signals so Angular knows it should re-render."
+          }
+        ],
+        basic_code: "import { Component, ChangeDetectionStrategy, Input } from '@angular/core';\n\n@Component({\n  selector: 'app-item',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n  template: `\n    <div class=\"item\">\n      <h3>{{ item.name }}</h3>\n      <p>{{ item.price | currency }}</p>\n    </div>\n  `\n})\nexport class ItemComponent {\n  @Input() item!: { name: string; price: number };\n}\n\n// Parent must pass a NEW object reference\n// for OnPush to detect the change:\n// this.item = { ...this.item, price: 99 };",
+        best_interview_answer: "Angular's change detection walks the component tree to compare current binding values with previous ones and updates the DOM when changes are found. By default, it checks every component on every async event via Zone.js. The OnPush strategy optimizes this by only checking a component when its input references change or events fire within it, significantly improving performance.",
+        advanced_point: "OnPush combined with immutable data patterns and the async pipe can dramatically reduce checks. You can manually trigger detection with ChangeDetectorRef.markForCheck() or detach a component entirely with detach(). Angular Signals aim to replace Zone.js-based detection with fine-grained, signal-driven updates."
+      },
+      {
+        topic: "Guards",
+        definition: "Guards in Angular are like security checkpoints for your routes. They run before navigation happens and decide whether the user is allowed to visit a particular page or not. If the check fails, the user gets redirected to login or some other page.",
+        qna: [
+          {
+            tag: "why",
+            q: "Why do we use Guards in Angular?",
+            a: "We use guards to protect routes from unauthorized access. Like admin pages should not be accessible to normal users, and the dashboard should not be accessible without login. Guards also prevent accidental navigation - like if a user is filling a form and tries to leave, the guard can ask 'are you sure you want to leave?'. They keep our application secure and the user experience smooth."
+          },
+          {
+            tag: "how",
+            q: "How do Guards work in Angular?",
+            a: "When user tries to navigate to a route, Angular checks if any guards are attached to that route. The guard function runs and returns either true (allow navigation), false (block it), or a UrlTree (redirect to a different route). It can also return Observable or Promise for async checks like calling an API to verify permissions. Angular runs guards in order - if any one guard returns false, the entire navigation is cancelled."
+          },
+          {
+            tag: "when",
+            q: "When should we use Guards?",
+            a: "Use CanActivate when you want to check if user can access a route - like authentication check before dashboard. Use CanDeactivate when you want to prevent user from leaving a page - like showing unsaved form warning. Use CanMatch when you want to prevent even the lazy module from loading for unauthorized users. Use Resolve when you want to fetch data before the route activates. Each guard type has its own specific use case."
+          },
+          {
+            tag: "scenario",
+            q: "Your app has role-based access - admin, editor, viewer. How will you implement guards?",
+            a: "I will create a reusable roleGuard as a higher-order function. It takes allowed roles as parameter and returns a guard function. Inside the guard, I inject AuthService, get the current user's role, and check if it is in the allowed roles list. If yes, return true. If no, redirect to unauthorized page. Then in routes, I use canActivate: [roleGuard('admin')] for admin routes, canActivate: [roleGuard('editor', 'admin')] for editor routes. One guard function, multiple uses - very clean."
+          },
+          {
+            tag: "scenario",
+            q: "Guard makes an API call to check permission and it takes 2-3 seconds. User is waiting with blank screen. How to handle?",
+            a: "First thing - I will show a loading indicator while the guard is checking. I set a loading flag in a shared service before the API call, and the app component shows a spinner when this flag is true. In the guard, I return an Observable that makes the API call. Also I add proper error handling - if the API fails, I redirect to an error page instead of leaving the user stuck. I can also add an RxJS timeout operator so if the API takes too long, it fails gracefully instead of blocking forever."
+          },
+          {
+            tag: "how",
+            q: "What is the difference between CanActivate and CanMatch?",
+            a: "CanActivate runs when route is matched, but module may already be loaded. CanMatch stops matching itself, so it can even prevent a lazy module from downloading. For sensitive modules, CanMatch is safer."
+          },
+          {
+            tag: "scenario",
+            q: "You use two guards on one route. What happens?",
+            a: "Angular runs guards in array order. If any guard returns false or a redirect, navigation stops. So the order matters when you have auth plus role checks."
+          }
+        ],
+        basic_code: "// auth.guard.ts (functional guard)\nimport { inject } from '@angular/core';\nimport { CanActivateFn, Router } from '@angular/router';\nimport { AuthService } from './auth.service';\n\nexport const authGuard: CanActivateFn = (route, state) => {\n  const auth = inject(AuthService);\n  const router = inject(Router);\n\n  if (auth.isLoggedIn()) {\n    return true;\n  }\n  return router.createUrlTree(['/login']);\n};\n\n// app.routes.ts\nexport const routes: Routes = [\n  {\n    path: 'dashboard',\n    component: DashboardComponent,\n    canActivate: [authGuard]\n  }\n];",
+        best_interview_answer: "Route Guards control navigation access in Angular. CanActivate checks if a user can visit a route, CanDeactivate checks if they can leave, and Resolve pre-fetches data. Modern Angular favors functional guards using inject() over class-based ones. Guards return boolean, UrlTree for redirects, or Observable/Promise for async checks like API-based authorization.",
+        advanced_point: "CanMatch (replacing CanLoad) prevents even the download of lazy modules for unauthorized users. You can compose multiple guards on a single route — they execute in array order and all must pass. Functional guards can be made reusable with higher-order functions that accept role parameters."
+      },
+      {
+        topic: "Forms (Reactive + Template-driven)",
+        definition: "Angular provides two ways to handle forms - Template-driven (simple, uses ngModel in HTML) and Reactive (powerful, uses FormGroup and FormControl in TypeScript). Template-driven is good for simple forms, but Reactive is preferred for complex forms in production applications.",
+        qna: [
+          {
+            tag: "why",
+            q: "Why do we use Angular Forms?",
+            a: "We use forms because almost every application needs user input - login, registration, search, checkout, feedback form. Angular forms provide built-in validation, error handling, and state tracking like dirty, touched, and valid. Reactive forms give us full control in TypeScript, making it easy to add dynamic fields, custom validators, and react to value changes programmatically. Without Angular forms, managing all this manually would be a nightmare."
+          },
+          {
+            tag: "how",
+            q: "How do Angular Forms work?",
+            a: "In Template-driven forms, you use ngModel in the template and Angular creates FormControl behind the scenes automatically. In Reactive forms, you explicitly create FormGroup with FormControl instances in the component class using FormBuilder. Both approaches track form state - pristine/dirty, touched/untouched, valid/invalid. Reactive forms also expose valueChanges and statusChanges as Observables, so you can react to every single change in real-time."
+          },
+          {
+            tag: "when",
+            q: "When to use Reactive Forms vs Template-driven Forms?",
+            a: "Use Template-driven when the form is simple - login form, search bar, contact form with few fields. Use Reactive forms when the form is complex - multi-step registration, dynamic fields like add/remove phone numbers, complex validation rules, or when you need to react to value changes programmatically. In most production applications, teams prefer Reactive forms because they are more testable and give much more control over the form behavior."
+          },
+          {
+            tag: "scenario",
+            q: "You need to build a registration form where password and confirm password must match. How?",
+            a: "I will use Reactive forms with a cross-field validator. I create a FormGroup with password and confirmPassword controls. Then I write a custom validator function at the group level that compares both values - if they don't match, it sets an error on the form group. In the template, I show an error message when this validation fails and both fields are touched. The validation logic stays cleanly in TypeScript, making it easy to test and maintain."
+          },
+          {
+            tag: "scenario",
+            q: "User needs to add multiple addresses dynamically - click 'Add Address' and new fields should appear. How?",
+            a: "I will use FormArray inside Reactive forms. I create a FormGroup with a FormArray called 'addresses'. Each address is itself a FormGroup with fields like street, city, pincode. When user clicks 'Add Address', I push a new FormGroup into the FormArray. When they click remove, I remove that index from the array. In the template, I use *ngFor with formArrayName to loop through all addresses. FormArray makes handling dynamic and repeating fields very easy."
+          },
+          {
+            tag: "how",
+            q: "How do you handle async validation like username availability?",
+            a: "I use an async validator on the FormControl that calls API and returns an observable. It returns null when valid or an error object when invalid. This keeps validation clean and reactive."
+          },
+          {
+            tag: "scenario",
+            q: "You want to reset a form but keep default values. How will you do it?",
+            a: "I will use form.reset with values or form.patchValue after reset. This way form state becomes pristine, but the inputs show the default values we want."
+          }
+        ],
+        basic_code: "// === Reactive Form ===\nimport { Component } from '@angular/core';\nimport { FormBuilder, FormGroup, Validators,\n         ReactiveFormsModule } from '@angular/forms';\n\n@Component({\n  selector: 'app-register',\n  standalone: true,\n  imports: [ReactiveFormsModule],\n  template: `\n    <form [formGroup]=\"form\" (ngSubmit)=\"onSubmit()\">\n      <input formControlName=\"name\" placeholder=\"Name\">\n      <input formControlName=\"email\" placeholder=\"Email\">\n      <button [disabled]=\"form.invalid\">Register</button>\n    </form>\n  `\n})\nexport class RegisterComponent {\n  form: FormGroup;\n\n  constructor(private fb: FormBuilder) {\n    this.form = this.fb.group({\n      name: ['', Validators.required],\n      email: ['', [Validators.required, Validators.email]]\n    });\n  }\n\n  onSubmit() {\n    console.log(this.form.value);\n  }\n}\n\n// === Template-driven Form ===\n// <form #f=\"ngForm\" (ngSubmit)=\"submit(f.value)\">\n//   <input name=\"name\" ngModel required>\n//   <input name=\"email\" ngModel required email>\n//   <button [disabled]=\"f.invalid\">Submit</button>\n// </form>",
+        best_interview_answer: "Angular has two form approaches. Template-driven forms use ngModel for simple, two-way bound forms. Reactive forms use FormGroup and FormControl in the component class for full programmatic control. Reactive forms are preferred in enterprise apps because they are easier to test, support dynamic fields, and offer fine-grained control over validation and value changes via observables.",
+        advanced_point: "Use FormArray for dynamic repeating fields like phone numbers. Custom validators can be synchronous or asynchronous (e.g., checking username availability via API). Cross-field validation uses validator functions on the FormGroup level. Typed reactive forms in Angular 14+ provide full type safety with NonNullableFormBuilder."
+      },
+      {
+        topic: "Standalone Components",
+        definition: "Standalone Components are Angular components that don't need NgModule at all. They manage their own dependencies directly through the imports array in the @Component decorator. Since Angular 17, this is the default and recommended way to build Angular applications.",
+        qna: [
+          {
+            tag: "why",
+            q: "Why do we use Standalone Components?",
+            a: "We use standalone components because NgModules used to add a lot of extra boilerplate code. For every component, you had to declare it in a module, then import that module somewhere else - it was confusing, especially for beginners. Standalone components are self-contained - they declare their own imports right there in the decorator. This makes code simpler, easier to understand, and better for tree-shaking which means removing unused code from the final bundle."
+          },
+          {
+            tag: "how",
+            q: "How do Standalone Components work?",
+            a: "When you add standalone: true in the @Component decorator, that component becomes independent of any NgModule. Whatever it needs - CommonModule for *ngIf and *ngFor, ReactiveFormsModule for forms, or other components - you put directly in the imports array of the decorator. For app startup, instead of bootstrapping a module, you use the bootstrapApplication() function. For lazy loading, you use loadComponent instead of loadChildren with a module."
+          },
+          {
+            tag: "when",
+            q: "When should we use Standalone Components?",
+            a: "Use standalone components for all new Angular projects - it is the recommended approach since Angular 17 and it is now the default. For existing projects with NgModules, you can gradually migrate one component at a time. Every new component, directive, and pipe should be standalone. It is especially useful for shared components and feature components that need lazy loading without creating a separate module."
+          },
+          {
+            tag: "scenario",
+            q: "You have an old Angular project with NgModules and management wants to migrate to standalone. How do you approach this?",
+            a: "I will do it step by step - not all at once, that would be risky. First, I start with leaf components - the ones that don't have child components - and make them standalone. Then I gradually move up to parent components. Angular CLI even has a migration schematic (ng generate @angular/core:standalone) that helps automate this process. The important thing is that standalone and module-based components can work together, so I can migrate gradually without breaking the running app."
+          },
+          {
+            tag: "scenario",
+            q: "You want to lazy load a specific component on a route without creating a separate module. How?",
+            a: "This is very simple with standalone components - that is one of its biggest benefits! In the route config, instead of loadChildren with a module, I just use loadComponent. Like: { path: 'profile', loadComponent: () => import('./profile.component').then(m => m.ProfileComponent) }. Angular will automatically create a separate bundle chunk for this component and load it only when user navigates to the /profile route. No need to create a separate module just for lazy loading anymore."
+          },
+          {
+            tag: "how",
+            q: "How do you provide services in a standalone app?",
+            a: "We can still use providedIn: 'root' on services. For app-level providers, we use bootstrapApplication with providers array. If we have module-based providers, we can bridge using importProvidersFrom."
+          },
+          {
+            tag: "scenario",
+            q: "You have a standalone component that needs a pipe from another feature. What will you do?",
+            a: "I will import that pipe directly in the component imports array. Standalone makes this simple and explicit, so dependencies are visible in the component itself."
+          }
+        ],
+        basic_code: "import { Component } from '@angular/core';\nimport { CommonModule } from '@angular/common';\nimport { RouterLink } from '@angular/router';\n\n@Component({\n  selector: 'app-header',\n  standalone: true,\n  imports: [CommonModule, RouterLink],\n  template: `\n    <nav>\n      <a routerLink=\"/\">Home</a>\n      <span *ngIf=\"isLoggedIn\">Welcome!</span>\n    </nav>\n  `\n})\nexport class HeaderComponent {\n  isLoggedIn = true;\n}\n\n// main.ts - bootstrapping\nimport { bootstrapApplication } from '@angular/platform-browser';\nimport { AppComponent } from './app.component';\nimport { provideRouter } from '@angular/router';\nimport { routes } from './app.routes';\n\nbootstrapApplication(AppComponent, {\n  providers: [provideRouter(routes)]\n});",
+        best_interview_answer: "Standalone components, introduced in Angular 14 and default in Angular 17, remove the need for NgModules. They declare their own dependencies via the imports array in the decorator. This reduces boilerplate, makes components self-contained, simplifies lazy loading with loadComponent, and is now the recommended way to build Angular applications.",
+        advanced_point: "In Angular 17+, standalone is the default and NgModules are optional. Migration can be done incrementally since standalone and module-based components interoperate. Use importProvidersFrom() to bridge module-based providers into standalone bootstrap. The Angular CLI schematic ng generate component now produces standalone components by default."
+      },
+      {
+        topic: "HttpClient & Interceptors",
+        definition: "HttpClient is Angular's built-in way to call APIs. Interceptors are like middlemen that can add headers, handle errors, or log requests for every API call in one place.",
+        qna: [
+          {
+            tag: "why",
+            q: "Why do we use HttpClient instead of fetch?",
+            a: "HttpClient is fully integrated with Angular. It supports observables, interceptors, typed responses, and automatic JSON parsing. So it feels more Angular-style and easier to manage."
+          },
+          {
+            tag: "how",
+            q: "How do interceptors work in Angular?",
+            a: "Interceptor sits between your app and the server. It can add headers like auth token, log requests, or catch errors. You register it once, and it applies to all HttpClient calls."
+          },
+          {
+            tag: "when",
+            q: "When should you use an interceptor?",
+            a: "Use it when you want common logic for every request, like adding JWT token, showing global loader, or handling 401 errors centrally."
+          },
+          {
+            tag: "scenario",
+            q: "Your API needs an auth token on every request. How will you do it?",
+            a: "I will create an AuthInterceptor that reads token from localStorage and adds it in Authorization header. Then I provide it in app config. All requests will automatically carry the token."
+          }
+        ],
+        basic_code: "// auth.interceptor.ts\nimport { HttpInterceptorFn } from '@angular/common/http';\n\nexport const authInterceptor: HttpInterceptorFn = (req, next) => {\n  const token = localStorage.getItem('token');\n  const authReq = token\n    ? req.clone({ setHeaders: { Authorization: 'Bearer ' + token } })\n    : req;\n  return next(authReq);\n};",
+        best_interview_answer: "HttpClient provides a clean observable-based API for server communication in Angular. Interceptors allow cross-cutting concerns like auth headers, logging, and error handling to be applied globally, reducing duplication and keeping API calls clean.",
+        advanced_point: "You can chain multiple interceptors, and their order matters. Use catchError with retry logic and centralize 401 handling to trigger refresh token flows or redirect to login."
+      },
+      {
+        topic: "Pipes",
+        definition: "Pipes transform data directly in the template. They keep display logic clean, like formatting dates, currency, or filtering small lists.",
+        qna: [
+          {
+            tag: "why",
+            q: "Why do we use pipes in Angular?",
+            a: "They keep templates clean and readable. Instead of writing formatting logic inside component, we can use pipes like date, currency, or a custom pipe."
+          },
+          {
+            tag: "how",
+            q: "How do you create a custom pipe?",
+            a: "We use @Pipe decorator and implement PipeTransform. Then we register the pipe and use it in template like {{ value | myPipe }}."
+          },
+          {
+            tag: "when",
+            q: "When should you avoid using pipes?",
+            a: "Avoid heavy computation pipes on large lists because they run on each change detection. For heavy logic, it is better to prepare data in component."
+          },
+          {
+            tag: "scenario",
+            q: "You need to format a phone number in multiple screens. What will you do?",
+            a: "I will create a custom pipe like phoneFormatPipe. Then I use it in any template. This keeps formatting consistent everywhere."
+          }
+        ],
+        basic_code: "import { Pipe, PipeTransform } from '@angular/core';\n\n@Pipe({ name: 'titleCase' })\nexport class TitleCasePipe implements PipeTransform {\n  transform(value: string): string {\n    if (!value) return '';\n    return value.replace(/\\b\\w/g, c => c.toUpperCase());\n  }\n}",
+        best_interview_answer: "Pipes are a simple way to transform data in templates without mixing view logic into components. Angular has built-in pipes and also allows custom ones for reusable formatting.",
+        advanced_point: "Pure pipes run only when input reference changes, which is efficient. Impure pipes run every change detection cycle, so use them carefully."
+      },
+      {
+        topic: "Directives",
+        definition: "Directives are instructions that change the behavior or appearance of DOM elements. Angular has built-in directives like *ngIf and *ngFor, and we can create our own.",
+        qna: [
+          {
+            tag: "why",
+            q: "Why do we use directives?",
+            a: "Directives help us reuse UI behavior. Instead of repeating logic in templates, we can encapsulate it in a directive."
+          },
+          {
+            tag: "how",
+            q: "What are the types of directives in Angular?",
+            a: "There are structural directives like *ngIf and *ngFor that change DOM structure, and attribute directives like [ngClass] that change appearance or behavior."
+          },
+          {
+            tag: "when",
+            q: "When should you create a custom directive?",
+            a: "Create one when the same DOM behavior is needed in many places, like auto-focus or highlighting. It keeps code DRY and clean."
+          },
+          {
+            tag: "scenario",
+            q: "You want to auto-focus an input after view loads. How?",
+            a: "I will create an AutoFocus directive that uses ElementRef and focuses the element in ngAfterViewInit. Then I just add it to the input tag."
+          }
+        ],
+        basic_code: "import { Directive, ElementRef, AfterViewInit } from '@angular/core';\n\n@Directive({ selector: '[appAutoFocus]' })\nexport class AutoFocusDirective implements AfterViewInit {\n  constructor(private el: ElementRef<HTMLInputElement>) {}\n\n  ngAfterViewInit() {\n    this.el.nativeElement.focus();\n  }\n}",
+        best_interview_answer: "Directives let you attach behavior to DOM elements. Structural directives change the DOM layout, while attribute directives modify appearance or behavior. They are key for reusable UI logic.",
+        advanced_point: "You can build standalone directives and use them across apps. Input properties on directives allow configuration without extra boilerplate."
+      },
+      {
+        topic: "State Management (NgRx/Signals)",
+        definition: "State management keeps shared data consistent across the app. In Angular, we use services with RxJS, NgRx store, or Signals-based stores depending on complexity.",
+        qna: [
+          {
+            tag: "why",
+            q: "Why do we need state management?",
+            a: "In big apps, many components use same data like user profile or cart. State management avoids duplicate API calls and keeps data in sync everywhere."
+          },
+          {
+            tag: "how",
+            q: "How does NgRx store work?",
+            a: "NgRx uses a single store with actions, reducers, and selectors. Components dispatch actions, reducers update state immutably, and selectors read state for UI."
+          },
+          {
+            tag: "when",
+            q: "When should you use NgRx instead of a simple service?",
+            a: "If app is large with complex data flows, many components, and need for time-travel debugging, NgRx makes sense. For small apps, a service with BehaviorSubject is enough."
+          },
+          {
+            tag: "scenario",
+            q: "Cart data must be available in header, list, and checkout. What is your plan?",
+            a: "I will create a shared store for cart. In smaller app, a CartService with BehaviorSubject is fine. In large app, I will use NgRx store with actions and selectors."
+          }
+        ],
+        basic_code: "// cart.service.ts (simple state)\nprivate cart$ = new BehaviorSubject<CartItem[]>([]);\ngetCart() { return this.cart$.asObservable(); }\naddItem(item: CartItem) {\n  this.cart$.next([...this.cart$.value, item]);\n}",
+        best_interview_answer: "State management provides a predictable way to share and update data across components. Angular teams often start with services and RxJS, and move to NgRx when the app grows in size and complexity.",
+        advanced_point: "NgRx Effects handle side effects like API calls. With Angular Signals, you can also create lightweight signal stores for local or medium complexity state."
+      },
+      {
+        topic: "ASP.NET Core Web API",
+        definition: "ASP.NET Core Web API is a framework to build REST APIs in .NET. It is fast, cross-platform, and supports dependency injection, middleware, and built-in validation.",
+        qna: [
+          {
+            tag: "why",
+            q: "Why do we use ASP.NET Core for APIs?",
+            a: "It is lightweight, fast, and has good performance. It also has built-in DI, middleware pipeline, and strong support for JSON APIs."
+          },
+          {
+            tag: "how",
+            q: "How do controllers work in Web API?",
+            a: "Controllers define endpoints using attributes like [HttpGet] or [HttpPost]. Each method maps to a route and returns data or action result."
+          },
+          {
+            tag: "when",
+            q: "When should you use minimal APIs instead of controllers?",
+            a: "For small services or simple CRUD, minimal APIs are quick and clean. For large apps with many filters, versioning, and complex logic, controllers are better."
+          },
+          {
+            tag: "scenario",
+            q: "You need to return validation errors to client. What will you do?",
+            a: "I will use [ApiController] so model validation runs automatically. If model is invalid, it returns 400 with error details. This is clean and standard."
+          }
+        ],
+        basic_code: "[ApiController]\n[Route('api/[controller]')]\npublic class ProductsController : ControllerBase\n{\n  [HttpGet]\n  public IActionResult GetAll()\n  {\n    return Ok(new[] { new { Id = 1, Name = 'Phone' } });\n  }\n}",
+        best_interview_answer: "ASP.NET Core Web API is a modern framework for building REST services. It offers strong performance, built-in DI, flexible routing, and clean JSON support, making it suitable for microservices and enterprise APIs.",
+        advanced_point: "Use middleware for cross-cutting concerns, version your APIs, and apply filters for logging or exception handling."
+      },
+      {
+        topic: "Entity Framework Core",
+        definition: "Entity Framework Core is an ORM for .NET that lets you work with databases using C# objects. It reduces SQL boilerplate and supports migrations.",
+        qna: [
+          {
+            tag: "why",
+            q: "Why do we use EF Core?",
+            a: "It saves time by mapping tables to classes. You write C# queries instead of raw SQL, and EF Core handles the database operations."
+          },
+          {
+            tag: "how",
+            q: "How do migrations work in EF Core?",
+            a: "Migrations keep database schema in sync with your models. You run Add-Migration to create a migration and Update-Database to apply it."
+          },
+          {
+            tag: "when",
+            q: "When should you use raw SQL instead of EF Core?",
+            a: "If query is very complex or performance critical, raw SQL can be better. EF Core supports FromSqlRaw for such cases."
+          },
+          {
+            tag: "scenario",
+            q: "You need to include related data like Orders for a User. How?",
+            a: "I will use Include and ThenInclude. This loads related data in one query and avoids multiple round trips."
+          }
+        ],
+        basic_code: "public class AppDbContext : DbContext\n{\n  public DbSet<User> Users => Set<User>();\n}\n\nvar users = await db.Users\n  .Include(u => u.Orders)\n  .ToListAsync();",
+        best_interview_answer: "EF Core is an ORM that lets developers work with databases using C# objects. It supports LINQ queries, change tracking, and migrations, which improves productivity and keeps schema changes manageable.",
+        advanced_point: "Use AsNoTracking for read-only queries to improve performance. For large data, prefer pagination and projection with Select."
+      },
+      {
+        topic: "Middleware Pipeline",
+        definition: "Middleware is a pipeline of components that handle HTTP requests and responses in ASP.NET Core. Each middleware can inspect, modify, or short-circuit requests.",
+        qna: [
+          {
+            tag: "why",
+            q: "Why is middleware important in ASP.NET Core?",
+            a: "It lets us handle cross-cutting concerns like logging, authentication, and error handling in a single place. It keeps controllers clean."
+          },
+          {
+            tag: "how",
+            q: "How does the middleware pipeline execute?",
+            a: "Middlewares run in the order they are added. Each middleware can call next() to pass control, or return a response to stop the pipeline."
+          },
+          {
+            tag: "when",
+            q: "When should you write custom middleware?",
+            a: "When you need request-wide logic that should apply to many endpoints, like correlation IDs or global logging."
+          },
+          {
+            tag: "scenario",
+            q: "You want to log request time for every API call. How will you do it?",
+            a: "I will create a middleware that starts a timer, calls next(), then logs elapsed time. This gives consistent performance metrics."
+          }
+        ],
+        basic_code: "app.Use(async (context, next) =>\n{\n  var start = DateTime.UtcNow;\n  await next();\n  var ms = (DateTime.UtcNow - start).TotalMilliseconds;\n  Console.WriteLine($\"{context.Request.Path} took {ms}ms\");\n});",
+        best_interview_answer: "Middleware in ASP.NET Core forms a request pipeline where each component can process or modify the request and response. It is the standard way to handle cross-cutting concerns and keeps the application modular.",
+        advanced_point: "Order matters. For example, authentication should run before authorization, and exception handling should be near the top of the pipeline."
+      },
+      {
+        topic: "LINQ & Collections",
+        definition: "LINQ is a powerful query syntax in C# to filter, sort, and transform collections. It makes data handling clean and readable.",
+        qna: [
+          {
+            tag: "why",
+            q: "Why do we use LINQ?",
+            a: "It makes collection queries short and readable. Instead of writing loops, we can write expressive queries like Where, Select, and OrderBy."
+          },
+          {
+            tag: "how",
+            q: "How does LINQ work with deferred execution?",
+            a: "Most LINQ queries are not executed immediately. They run when you iterate or call ToList. This is called deferred execution."
+          },
+          {
+            tag: "when",
+            q: "When should you avoid LINQ?",
+            a: "For very hot performance paths or huge loops, sometimes a simple for loop is faster. But for most cases, LINQ is fine and cleaner."
+          },
+          {
+            tag: "scenario",
+            q: "You need top 5 expensive products from a list. How?",
+            a: "I will use OrderByDescending on price and then Take(5). This is simple and readable."
+          }
+        ],
+        basic_code: "var topProducts = products\n  .Where(p => p.InStock)\n  .OrderByDescending(p => p.Price)\n  .Take(5)\n  .ToList();",
+        best_interview_answer: "LINQ provides a standard, readable way to query and transform collections. It supports filtering, projection, grouping, and sorting with concise syntax.",
+        advanced_point: "Be mindful of deferred execution and multiple enumeration. Use ToList or ToArray when you need a stable snapshot."
+      },
+      {
+        topic: "C# OOP (Class / Interface / Abstract)",
+        definition: "OOP in C# means we organize code using objects (classes). It helps in clean structure, reusability, and easy maintenance. Interfaces and abstract classes help us design proper contracts and shared base logic.",
+        qna: [
+          {
+            tag: "why",
+            q: "Why do we use OOP in C#?",
+            a: "Because in real projects code becomes big. With OOP, we keep responsibilities separate (like UserService, OrderService), we reuse code, and changes become easier. Otherwise everything becomes one big messy file only."
+          },
+          {
+            tag: "how",
+            q: "What is the difference between interface and abstract class?",
+            a: "Interface is a pure contract: it tells what methods/properties must be there. A class can implement multiple interfaces. Abstract class can have both abstract members and ready implementation, and a class can inherit only one abstract/base class."
+          },
+          {
+            tag: "when",
+            q: "When should you use interface vs abstract class?",
+            a: "Use interface when you want capability-based design (like ILogger, IRepository) and multiple implementations. Use abstract class when you have common shared code and you want to force some base behavior (template pattern)."
+          },
+          {
+            tag: "scenario",
+            q: "You have multiple payment gateways (Razorpay, Stripe, PayPal). How will you design?",
+            a: "I will create an interface IPaymentGateway with a method like PayAsync(). Then I create RazorpayGateway, StripeGateway etc. At runtime I inject the required implementation. This way adding new gateway is easy and existing code is not disturbed."
+          }
+        ],
+        basic_code: "public interface IPaymentGateway\n{\n  Task<string> PayAsync(decimal amount);\n}\n\npublic abstract class PaymentGatewayBase\n{\n  protected void ValidateAmount(decimal amount)\n  {\n    if (amount <= 0) throw new ArgumentException(\"Amount must be positive\");\n  }\n}\n\npublic class RazorpayGateway : PaymentGatewayBase, IPaymentGateway\n{\n  public async Task<string> PayAsync(decimal amount)\n  {\n    ValidateAmount(amount);\n    await Task.Delay(50);\n    return \"paid\";\n  }\n}",
+        best_interview_answer: "OOP in C# helps us design maintainable software by using classes/objects with clear responsibilities. Interfaces define contracts for multiple implementations, while abstract classes share base logic and enforce a common structure.",
+        advanced_point: "In interviews, connect OOP with SOLID: interface segregation, dependency inversion, and composition over inheritance."
+      },
+      {
+        topic: "Value Types vs Reference Types",
+        definition: "In C#, value types (like int, struct) store the actual value and get copied on assignment. Reference types (like class, string, arrays) store a reference to an object, so assignment copies the reference (both variables point to same object).",
+        qna: [
+          {
+            tag: "why",
+            q: "Why is this difference important?",
+            a: "Because it impacts bugs and performance. Sometimes you expect changes in one place, but if it is reference type it will affect other variable also. With value type you get a copy, so changes are isolated."
+          },
+          {
+            tag: "how",
+            q: "What is boxing and unboxing?",
+            a: "Boxing means a value type is wrapped into object (heap allocation). Unboxing means taking it back to value type. It can be costly, so avoid unnecessary boxing in loops."
+          },
+          {
+            tag: "when",
+            q: "When should you use struct (value type) instead of class?",
+            a: "Use struct for small, immutable data like Point, Money, DateRange. If it is big or mutable or you need inheritance, class is better."
+          },
+          {
+            tag: "scenario",
+            q: "You pass an object to a method and its property changes. Why it affects caller also?",
+            a: "Because for reference type, method receives a copy of reference, not a deep copy of object. So both caller and callee point to same object, and property change is visible everywhere."
+          }
+        ],
+        basic_code: "public struct Point\n{\n  public int X;\n  public int Y;\n}\n\npublic class Person\n{\n  public string Name { get; set; } = \"\";\n}\n\nvar p1 = new Point { X = 1, Y = 2 };\nvar p2 = p1;\np2.X = 99; // p1.X is still 1\n\nvar a = new Person { Name = \"A\" };\nvar b = a;\nb.Name = \"B\"; // a.Name becomes B\n\nobject boxed = 10; // boxing\nint unboxed = (int)boxed; // unboxing",
+        best_interview_answer: "Value types copy the value on assignment, while reference types copy the reference, so multiple variables can point to the same object. Understanding this helps avoid side-effects and also helps in writing efficient code.",
+        advanced_point: "Be careful with structs: copying large structs can be expensive. Also learn about nullable value types (int?) and record structs in newer C#."
+      },
+      {
+        topic: "Async/Await & Task",
+        definition: "Async/await in C# helps us write non-blocking code for I/O operations like calling APIs, reading files, or database calls. It improves scalability because threads are not blocked while waiting.",
+        qna: [
+          {
+            tag: "why",
+            q: "Why do we use async/await?",
+            a: "Because waiting for API/database is common. If we block the thread, server will handle fewer requests. With async/await, thread is free and can serve other work while the I/O is pending."
+          },
+          {
+            tag: "how",
+            q: "What does an async method return?",
+            a: "Usually it returns Task or Task<T>. It represents ongoing work. When you await, you pause the method until task completes, but thread is not blocked."
+          },
+          {
+            tag: "when",
+            q: "When should you use Task.WhenAll?",
+            a: "When you have multiple independent async calls and you want to run them in parallel. Example: call profile API and orders API together. It reduces total time."
+          },
+          {
+            tag: "scenario",
+            q: "In ASP.NET Core, why should we avoid using .Result or .Wait()?",
+            a: "It can cause deadlocks in some contexts and also blocks thread. In server apps, blocking is bad for throughput. Better to use await all the way."
+          }
+        ],
+        basic_code: "public async Task<string> GetUserSummaryAsync(int userId)\n{\n  var profileTask = _http.GetStringAsync($\"/api/users/{userId}\");\n  var ordersTask = _http.GetStringAsync($\"/api/users/{userId}/orders\");\n\n  await Task.WhenAll(profileTask, ordersTask);\n\n  var profileJson = await profileTask;\n  var ordersJson = await ordersTask;\n\n  return $\"Profile: {profileJson} | Orders: {ordersJson}\";\n}",
+        best_interview_answer: "Async/await is used to write readable asynchronous code. It prevents blocking threads during I/O waits and improves scalability, especially in web servers. Prefer returning Task/Task<T> and using await end-to-end.",
+        advanced_point: "Understand cancellation with CancellationToken, and use ConfigureAwait(false) in library code where applicable."
+      },
+      {
+        topic: "Delegates & Events",
+        definition: "A delegate in C# is a type-safe reference to a method (like a function pointer). Events use delegates to implement publish-subscribe: one class raises an event, others subscribe and react.",
+        qna: [
+          {
+            tag: "why",
+            q: "Why do we use delegates/events?",
+            a: "Because sometimes we want to pass behavior (callback) or notify multiple listeners without tight coupling. Like button click, progress update, or domain event."
+          },
+          {
+            tag: "how",
+            q: "What is the difference between Action/Func and event?",
+            a: "Action/Func are delegate types we can call directly. An event wraps a delegate but restricts outsiders: they can only subscribe/unsubscribe, they cannot invoke it from outside. This gives better encapsulation."
+          },
+          {
+            tag: "when",
+            q: "When would you use an event in real application?",
+            a: "When a class needs to notify others about something: download progress, order created, user logged in. It keeps classes loosely coupled."
+          },
+          {
+            tag: "scenario",
+            q: "A file download service should report progress to UI. How?",
+            a: "I will expose an event like ProgressChanged. UI subscribes with += and updates progress bar. Service raises event while downloading."
+          }
+        ],
+        basic_code: "public class Downloader\n{\n  public event Action<int>? ProgressChanged;\n\n  public async Task DownloadAsync()\n  {\n    for (int i = 0; i <= 100; i += 10)\n    {\n      await Task.Delay(50);\n      ProgressChanged?.Invoke(i);\n    }\n  }\n}\n\nvar d = new Downloader();\nd.ProgressChanged += p => Console.WriteLine($\"{p}%\");\nawait d.DownloadAsync();",
+        best_interview_answer: "Delegates allow passing methods as parameters and building callbacks in a type-safe way. Events are built on delegates to implement a clean publisher-subscriber model while protecting invocation from outside.",
+        advanced_point: "Always unsubscribe from events when needed, otherwise memory leaks can happen due to long-lived publisher references."
+      },
+      {
+        topic: "Exception Handling & IDisposable (using)",
+        definition: "Exception handling in C# uses try/catch/finally to handle failures safely. IDisposable is used for resources like file handles, DB connections, streams. The using statement ensures Dispose() is called even if an exception happens.",
+        qna: [
+          {
+            tag: "why",
+            q: "Why do we need try/catch and proper exception handling?",
+            a: "Because failures will happen (network, DB, file). If we don’t handle properly, app crashes and user sees error. With try/catch we can log, return proper message, and keep system stable."
+          },
+          {
+            tag: "how",
+            q: "What is the purpose of finally block?",
+            a: "Finally runs always, whether exception comes or not. It is useful for cleanup like closing connections or releasing locks."
+          },
+          {
+            tag: "how",
+            q: "How does using help with resource cleanup?",
+            a: "Using is basically a try/finally under the hood. It ensures Dispose() is called automatically, so we don’t leak file handles or connections."
+          },
+          {
+            tag: "scenario",
+            q: "You are reading a file and exception happens in middle. How to ensure file is closed?",
+            a: "I will use using var stream = new FileStream(...). Even if read fails, Dispose will run and file will close properly."
+          }
+        ],
+        basic_code: "try\n{\n  using var stream = new FileStream(\"data.txt\", FileMode.Open, FileAccess.Read);\n  using var reader = new StreamReader(stream);\n  var text = await reader.ReadToEndAsync();\n  Console.WriteLine(text);\n}\ncatch (FileNotFoundException ex)\n{\n  Console.WriteLine(\"File not found\");\n}\ncatch (Exception ex)\n{\n  Console.WriteLine(\"Something went wrong\");\n}",
+        best_interview_answer: "Use try/catch to handle predictable failures and to log errors. Use using/IDisposable for resource cleanup so resources are released even when exceptions occur.",
+        advanced_point: "Don’t catch Exception everywhere blindly—catch what you can handle. Log with context, and rethrow when needed."
+      },
+      {
+        topic: "Generics & Collections in C#",
+        definition: "Generics allow us to write reusable code with type safety, like List<T> or Dictionary<TKey, TValue>. Collections help store and manage data efficiently without casting and boxing.",
+        qna: [
+          {
+            tag: "why",
+            q: "Why do we use generics?",
+            a: "Because it gives type safety and avoids runtime casting errors. Also it improves performance because we avoid boxing/unboxing for value types."
+          },
+          {
+            tag: "how",
+            q: "What is the difference between IEnumerable and List?",
+            a: "IEnumerable is for enumeration (read-only iteration). List is a concrete collection with add/remove and indexing. Many APIs return IEnumerable so caller can decide to enumerate or materialize using ToList."
+          },
+          {
+            tag: "when",
+            q: "When will you use Dictionary vs List?",
+            a: "If you need fast lookup by key (like userId to user), use Dictionary. If order matters and you iterate mostly, List is fine."
+          },
+          {
+            tag: "scenario",
+            q: "You need to store unique values and check existence quickly. What will you use?",
+            a: "I will use HashSet<T>. It keeps unique items and Contains is fast."
+          }
+        ],
+        basic_code: "public T Max<T>(T a, T b) where T : IComparable<T>\n{\n  return a.CompareTo(b) >= 0 ? a : b;\n}\n\nvar ids = new List<int> { 1, 2, 3 };\nvar map = new Dictionary<string, int>\n{\n  [\"apple\"] = 10,\n  [\"banana\"] = 20\n};\n\nvar unique = new HashSet<string> { \"a\", \"b\", \"a\" };",
+        best_interview_answer: "Generics provide compile-time type safety and reusable code. Collections like List, Dictionary, and HashSet solve different data needs: ordered lists, key-based lookup, and uniqueness checks.",
+        advanced_point: "Know Big-O basics: Dictionary/HashSet average O(1) lookup, List O(n) search. Choose data structure based on access pattern."
+      },
+      {
+        topic: "Angular Testing (Jasmine/Jest)",
+        definition: "Angular testing means we check our components, services, and pipes with automated tests. So before deployment only, we can confidently say features are working and regressions are not coming.",
+        qna: [
+          {
+            tag: "why",
+            q: "Why do we write tests in Angular?",
+            a: "Because when app grows, changes will break something silently. Tests give confidence. Also in interviews, it shows you understand quality and not just coding only."
+          },
+          {
+            tag: "how",
+            q: "What is TestBed in Angular?",
+            a: "TestBed is Angular's testing utility to create a testing module. We can configure providers, imports, and then create a component fixture. It is like a mini Angular app only for testing."
+          },
+          {
+            tag: "how",
+            q: "How do you mock a service dependency?",
+            a: "We provide a fake object in providers using useValue or useClass. Then component will use that fake service. This way we test only the component logic, not real API calls."
+          },
+          {
+            tag: "scenario",
+            q: "You need to test an HTTP service without hitting real server. What will you do?",
+            a: "I will use HttpClientTestingModule and HttpTestingController. It allows me to expect a request and flush mock response. So test runs fast and stable."
+          },
+          {
+            tag: "when",
+            q: "When will you prefer Jest over Jasmine?",
+            a: "If team wants faster tests, better watch mode, and better mocking, Jest is good. Many teams now shift to Jest because it feels smoother, and configuration is manageable."
+          },
+          {
+            tag: "advanced",
+            q: "What is fakeAsync and tick?",
+            a: "Sometimes code uses setTimeout, promises, or async tasks. With fakeAsync we can control time in test and use tick() to move time forward. This makes async tests reliable."
+          }
+        ],
+        basic_code: "// user-card.component.spec.ts\nimport { TestBed } from '@angular/core/testing';\nimport { UserCardComponent } from './user-card.component';\n\ndescribe('UserCardComponent', () => {\n  it('should create', () => {\n    TestBed.configureTestingModule({\n      imports: [UserCardComponent]\n    });\n\n    const fixture = TestBed.createComponent(UserCardComponent);\n    const comp = fixture.componentInstance;\n\n    expect(comp).toBeTruthy();\n  });\n});",
+        best_interview_answer: "Angular testing covers unit tests for services and components, and integration-style tests using TestBed and ComponentFixture. We mock dependencies, avoid real HTTP calls, and validate DOM + behavior. Tools are commonly Jasmine/Karma or Jest.",
+        advanced_point: "For HTTP tests use HttpTestingController. For async flows use fakeAsync/tick or waitForAsync. Many teams use Jest + Testing Library/Spectator for cleaner tests. Focus on behavior-based testing, not internal implementation only."
+      },
+      {
+        topic: "Performance Optimization",
+        definition: "Performance optimization in Angular means making the UI fast and smooth. We reduce unnecessary change detection, reduce heavy DOM rendering, and load only what user needs.",
+        qna: [
+          {
+            tag: "why",
+            q: "Why performance becomes slow in Angular apps?",
+            a: "Mainly because too many components are re-rendering, heavy lists are rendering without trackBy, and change detection is running frequently. Also large bundles increase load time."
+          },
+          {
+            tag: "how",
+            q: "What is OnPush change detection?",
+            a: "OnPush tells Angular to check the component only when input reference changes, an event happens inside it, or an observable emits via async pipe. It reduces unnecessary checks."
+          },
+          {
+            tag: "how",
+            q: "Why trackBy is important in *ngFor?",
+            a: "Without trackBy, Angular may recreate DOM items when list changes. With trackBy, Angular can reuse existing DOM nodes. For big lists it gives big improvement."
+          },
+          {
+            tag: "scenario",
+            q: "Your UI has a list of 2000 rows and scrolling is laggy. What steps you take?",
+            a: "First I add trackBy, then I ensure row component uses OnPush. If still heavy, I use virtual scroll (CDK). Also I avoid heavy pipes in template."
+          },
+          {
+            tag: "how",
+            q: "How do you reduce initial load time?",
+            a: "Use lazy loading for routes, split bundles, and remove unused libraries. In Angular 17, we can use @defer for deferrable views to load parts later."
+          },
+          {
+            tag: "advanced",
+            q: "How do you find what is slow?",
+            a: "I will use Chrome DevTools performance tab, Angular DevTools, and also check bundle stats (ng build --stats-json). Then I optimize based on actual data, not guessing."
+          }
+        ],
+        basic_code: "import { Component, ChangeDetectionStrategy } from '@angular/core';\n\n@Component({\n  selector: 'app-list',\n  standalone: true,\n  changeDetection: ChangeDetectionStrategy.OnPush,\n  template: `\n    <div *ngFor=\"let item of items; trackBy: trackById\">\n      {{ item.name }}\n    </div>\n  `\n})\nexport class ListComponent {\n  items = [{ id: 1, name: 'A' }];\n  trackById = (_: number, x: any) => x.id;\n}",
+        best_interview_answer: "Angular performance is improved by reducing unnecessary change detection and DOM work. Common techniques are OnPush, trackBy, async pipe, lazy loading routes, and avoiding heavy computations inside templates.",
+        advanced_point: "Use CDK virtual scroll for huge lists. Use signals/observables to keep data flows predictable. In Angular 17+ consider @defer and hydration-aware patterns for better perceived performance. Always profile first and then optimize."
+      },
+      {
+        topic: "Angular Security",
+        definition: "Angular security is about protecting the app from attacks like XSS and keeping tokens and sensitive data safe. Angular already helps, but we must still follow safe practices.",
+        qna: [
+          {
+            tag: "why",
+            q: "What security does Angular give by default?",
+            a: "Angular escapes values in templates, so direct XSS becomes hard. It also has built-in sanitization for risky bindings like [innerHTML]."
+          },
+          {
+            tag: "how",
+            q: "What is XSS and how to avoid it in Angular?",
+            a: "XSS means attacker injects script into page. In Angular, we avoid binding raw HTML from user, and we rely on sanitization. Never do bypassSecurityTrustHtml unless it is a trusted source and you know what you are doing."
+          },
+          {
+            tag: "scenario",
+            q: "You are showing server-provided HTML in UI. What is safe way?",
+            a: "First I try to avoid it. If required, I sanitize it using Angular sanitizer. And I make sure backend also sends safe HTML."
+          },
+          {
+            tag: "how",
+            q: "Where to store JWT token in frontend?",
+            a: "Simplest is localStorage, but it is vulnerable if XSS happens. More secure is HttpOnly cookies (set by backend) so JS cannot read it. It depends on architecture."
+          },
+          {
+            tag: "how",
+            q: "How do you protect routes?",
+            a: "Use guards for route level protection, and also enforce auth on backend always. Frontend guard is for UX, backend is for real security."
+          },
+          {
+            tag: "advanced",
+            q: "What is CSRF?",
+            a: "CSRF means unwanted request from another site using your session. Using proper SameSite cookies and CSRF tokens can mitigate it. If we use bearer tokens in headers, CSRF risk is less but XSS becomes the bigger concern."
+          }
+        ],
+        basic_code: "// Avoid binding unsafe HTML directly\n// <div [innerHTML]=\"htmlFromServer\"></div>\n\nimport { Component } from '@angular/core';\nimport { DomSanitizer } from '@angular/platform-browser';\n\n@Component({\n  selector: 'app-safe',\n  standalone: true,\n  template: `<div [innerHTML]=\"safeHtml\"></div>`\n})\nexport class SafeComponent {\n  safeHtml: any;\n  constructor(private sanitizer: DomSanitizer) {\n    const htmlFromServer = '<b>Hello</b>';\n    this.safeHtml = this.sanitizer.sanitize(1 as any, htmlFromServer) || '';\n  }\n}",
+        best_interview_answer: "Angular helps prevent XSS by escaping template values and sanitizing risky bindings. Still, we must avoid unsafe HTML, validate inputs, use proper auth storage strategy, and always enforce security rules on the backend.",
+        advanced_point: "Prefer HttpOnly cookies for session tokens when possible. Use CSP headers, strict API authorization, and avoid bypassSecurityTrust*. Security is a full-stack concern: frontend for UX safety, backend for actual protection."
+      },
+      {
+        topic: "Angular SSR (Server-Side Rendering)",
+        definition: "SSR means Angular renders the first page on the server and sends ready HTML. This improves first load and SEO. After that, Angular takes over in browser (hydration).",
+        qna: [
+          {
+            tag: "why",
+            q: "Why do we use SSR in Angular?",
+            a: "For SEO and faster first contentful paint. Search engines and social previews can read HTML easily. Also user sees content quickly, then app becomes interactive."
+          },
+          {
+            tag: "how",
+            q: "How do you enable SSR quickly?",
+            a: "In Angular 17+, we can run ng add @angular/ssr and it configures SSR. Then we deploy with Node server or supported hosting."
+          },
+          {
+            tag: "scenario",
+            q: "After enabling SSR, you got error: window is not defined. Why?",
+            a: "Because on server there is no window/document. We should use isPlatformBrowser checks or move that code inside browser-only lifecycle, or use inject(PLATFORM_ID)."
+          },
+          {
+            tag: "how",
+            q: "How do you avoid double API calls on server and browser?",
+            a: "We can use TransferState so server-fetched data is reused in browser. Or we design the app so browser doesn't re-fetch immediately after hydration."
+          },
+          {
+            tag: "when",
+            q: "When SSR is not needed?",
+            a: "If app is internal dashboard behind login, SEO is not important. Then SSR may add complexity without much benefit."
+          },
+          {
+            tag: "advanced",
+            q: "What is hydration?",
+            a: "Hydration means Angular attaches event listeners to server-rendered HTML instead of re-rendering everything. It makes SSR apps faster and avoids flicker."
+          }
+        ],
+        basic_code: "// Enable SSR (Angular 17+)\n// ng add @angular/ssr\n\n// Example: browser-only code\nimport { isPlatformBrowser } from '@angular/common';\nimport { inject, PLATFORM_ID } from '@angular/core';\n\nconst platformId = inject(PLATFORM_ID);\nif (isPlatformBrowser(platformId)) {\n  // safe to use window/document here\n}",
+        best_interview_answer: "SSR renders Angular pages on the server for better SEO and faster first paint. After the HTML is delivered, Angular hydrates in the browser to make it interactive.",
+        advanced_point: "Handle browser-only APIs carefully. Use TransferState to avoid duplicate API calls. SSR improves performance perception but adds deployment complexity, so decide based on SEO and user needs."
+      },
+      {
+        topic: "JWT Authentication & Authorization",
+        definition: "JWT auth means client sends a token with requests, and server validates it. Authorization decides what the user is allowed to do, like roles and policies.",
+        qna: [
+          {
+            tag: "why",
+            q: "Why do we use JWT in APIs?",
+            a: "Because it is stateless. Server can validate token without storing session in memory. It works well for microservices and mobile apps also."
+          },
+          {
+            tag: "how",
+            q: "Where do we validate JWT in ASP.NET Core?",
+            a: "We add JWT bearer authentication middleware. Then [Authorize] attribute checks the token. If token is missing or invalid, it returns 401."
+          },
+          {
+            tag: "how",
+            q: "Difference between authentication and authorization?",
+            a: "Authentication means who you are. Authorization means what you can access. First you authenticate, then you authorize."
+          },
+          {
+            tag: "scenario",
+            q: "You want only Admin role to access an endpoint. How?",
+            a: "Use [Authorize(Roles = 'Admin')] on controller/action, or use policy-based authorization. This is clean and standard."
+          },
+          {
+            tag: "when",
+            q: "When you need refresh token?",
+            a: "Access tokens should be short-lived for security. Refresh token helps get a new access token without forcing login again."
+          },
+          {
+            tag: "advanced",
+            q: "What should you avoid with JWT?",
+            a: "Don't put sensitive data like password inside token. Also keep signing key safe. Always validate issuer, audience, expiry, and clock skew properly."
+          }
+        ],
+        basic_code: "// Program.cs (JWT setup - simplified)\nusing Microsoft.AspNetCore.Authentication.JwtBearer;\nusing Microsoft.IdentityModel.Tokens;\nusing System.Text;\n\nbuilder.Services\n  .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)\n  .AddJwtBearer(o => {\n    o.TokenValidationParameters = new TokenValidationParameters {\n      ValidateIssuer = false,\n      ValidateAudience = false,\n      ValidateIssuerSigningKey = true,\n      IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration['JwtKey']!))\n    };\n  });\n\napp.UseAuthentication();\napp.UseAuthorization();\n\napp.MapGet('/secure', () => 'OK').RequireAuthorization();",
+        best_interview_answer: "JWT-based auth in ASP.NET Core is implemented using the authentication middleware. Tokens are validated on each request, and authorization rules (roles/policies) control access to endpoints using [Authorize] or RequireAuthorization().",
+        advanced_point: "Use short-lived access tokens + refresh tokens. Store signing keys securely (KeyVault/Secrets). Use policies for fine-grained access and avoid hardcoding role checks everywhere."
+      },
+      {
+        topic: "Dependency Injection & Service Lifetimes",
+        definition: ".NET DI container helps us inject services instead of creating them manually. Lifetimes decide how long an object lives: Transient, Scoped, or Singleton.",
+        qna: [
+          {
+            tag: "why",
+            q: "Why we use dependency injection in .NET?",
+            a: "It reduces tight coupling. Code becomes testable and maintainable. Also we can swap implementations easily, like real service vs mock service."
+          },
+          {
+            tag: "how",
+            q: "Explain Transient, Scoped, Singleton in simple terms.",
+            a: "Transient: new instance every time. Scoped: one instance per request. Singleton: one instance for entire application."
+          },
+          {
+            tag: "scenario",
+            q: "What lifetime is best for DbContext?",
+            a: "Scoped is best. Because one request should use one DbContext instance. Singleton is dangerous because DbContext is not thread-safe."
+          },
+          {
+            tag: "scenario",
+            q: "What is a common DI mistake?",
+            a: "Captive dependency: when a singleton depends on a scoped service. It can cause wrong data and memory issues. We should keep lifetimes compatible."
+          },
+          {
+            tag: "how",
+            q: "How do you register services?",
+            a: "We use builder.Services.AddTransient/AddScoped/AddSingleton. For interfaces we register mapping like AddScoped<IEmail, SmtpEmail>()."
+          },
+          {
+            tag: "advanced",
+            q: "When will you use Singleton?",
+            a: "For stateless services like caching wrappers, configuration, or heavy objects that are thread-safe. But if it holds per-request data, not good."
+          }
+        ],
+        basic_code: "// Program.cs\nbuilder.Services.AddTransient<INotifier, SmsNotifier>();\nbuilder.Services.AddScoped<IOrderService, OrderService>();\nbuilder.Services.AddSingleton<IClock, SystemClock>();\n\n// DbContext should be scoped\nbuilder.Services.AddDbContext<AppDbContext>();",
+        best_interview_answer: "ASP.NET Core has built-in DI. We register services with lifetimes (Transient/Scoped/Singleton) and inject them through constructors. Correct lifetime selection is important for correctness and performance.",
+        advanced_point: "Avoid singleton depending on scoped services. Use factory patterns if needed. Prefer small, stateless services and use scoped lifetime for request-based dependencies like DbContext."
+      },
+      {
+        topic: "Logging & Configuration (Options Pattern)",
+        definition: "In .NET, configuration comes from appsettings.json, environment variables, and secrets. Options pattern binds config to a typed class. Logging uses ILogger so we can log properly without Console.WriteLine only.",
+        qna: [
+          {
+            tag: "why",
+            q: "Why use ILogger instead of Console.WriteLine?",
+            a: "ILogger supports log levels, structured logs, and different providers (console, file, Application Insights). It is production-ready."
+          },
+          {
+            tag: "how",
+            q: "What is Options pattern?",
+            a: "We create a POCO class, bind it with configuration section, and inject IOptions<T>. This gives typed config and avoids magic strings everywhere."
+          },
+          {
+            tag: "scenario",
+            q: "You need different config for dev and prod. How?",
+            a: "Use appsettings.Development.json and environment variables. In CI/CD we set secrets in secure storage. The app picks based on ASPNETCORE_ENVIRONMENT."
+          },
+          {
+            tag: "how",
+            q: "How do you log an exception properly?",
+            a: "Use logger.LogError(ex, 'message'). This way stack trace and details are captured."
+          },
+          {
+            tag: "when",
+            q: "When you should not log?",
+            a: "Don't log sensitive data like passwords, tokens, or full credit card numbers. Log safe information only."
+          },
+          {
+            tag: "advanced",
+            q: "What is structured logging?",
+            a: "Instead of building string, we log with placeholders like logger.LogInformation('Order {Id}', id). Tools can query by fields later."
+          }
+        ],
+        basic_code: "// appsettings.json\n// { 'MyApi': { 'BaseUrl': 'https://...' } }\n\npublic class MyApiOptions {\n  public string BaseUrl { get; set; } = '';\n}\n\nbuilder.Services.Configure<MyApiOptions>(builder.Configuration.GetSection('MyApi'));\n\napp.MapGet('/cfg', (Microsoft.Extensions.Options.IOptions<MyApiOptions> opt, ILoggerFactory lf) => {\n  var logger = lf.CreateLogger('Cfg');\n  logger.LogInformation('BaseUrl is {BaseUrl}', opt.Value.BaseUrl);\n  return opt.Value.BaseUrl;\n});",
+        best_interview_answer: "ASP.NET Core configuration is provider-based (JSON, env vars, secrets). Options pattern binds config into typed classes. Logging should use ILogger for levels and structured logs, making troubleshooting easy in production.",
+        advanced_point: "Use IOptionsSnapshot for per-request reload in scoped services and IOptionsMonitor for change notifications. For production, store secrets safely (Key Vault/Secrets Manager) and avoid leaking sensitive logs."
+      },
+      {
+        topic: "Background Services (IHostedService)",
+        definition: "Background services run in the background inside ASP.NET Core process, like sending emails, processing queues, or scheduled jobs. They are managed by host and support graceful shutdown.",
+        qna: [
+          {
+            tag: "why",
+            q: "Why do we need background services?",
+            a: "Some work should not block API request. Example: sending email after order. We put that work in background so API responds fast."
+          },
+          {
+            tag: "how",
+            q: "What is IHostedService or BackgroundService?",
+            a: "It is a hosted worker that starts with the app. BackgroundService is a base class where we override ExecuteAsync loop."
+          },
+          {
+            tag: "scenario",
+            q: "You want to run a task every 5 minutes. How?",
+            a: "Create BackgroundService with a loop and Task.Delay(5 minutes) with cancellation token. It will run till app stops."
+          },
+          {
+            tag: "how",
+            q: "How to stop it gracefully?",
+            a: "Use the CancellationToken provided in ExecuteAsync. When app is shutting down, token is cancelled and we exit loop properly."
+          },
+          {
+            tag: "when",
+            q: "When to use a queue instead of direct background loop?",
+            a: "If jobs come frequently and you need reliable processing, use a queue pattern (Channel, RabbitMQ, Azure Service Bus). Background service reads from queue and processes."
+          },
+          {
+            tag: "advanced",
+            q: "What problem can happen with long background jobs?",
+            a: "If job is too long and app restarts, work may be lost. So for critical jobs, use external queue and persistence, not in-memory only."
+          }
+        ],
+        basic_code: "using Microsoft.Extensions.Hosting;\n\npublic class CleanupWorker : BackgroundService\n{\n  protected override async Task ExecuteAsync(CancellationToken stoppingToken)\n  {\n    while (!stoppingToken.IsCancellationRequested)\n    {\n      // do work\n      await Task.Delay(TimeSpan.FromMinutes(5), stoppingToken);\n    }\n  }\n}\n\n// Program.cs\nbuilder.Services.AddHostedService<CleanupWorker>();",
+        best_interview_answer: "IHostedService/BackgroundService is used for background processing in ASP.NET Core. It runs with the host and supports cancellation for graceful shutdown. It's useful for scheduled work and queue consumers.",
+        advanced_point: "For reliable processing, combine it with a durable queue and retries. Always respect CancellationToken and avoid blocking calls. For heavy workloads, consider separate worker service deployment."
+      },
+      {
+        topic: "ASP.NET Core MVC",
+        definition: "ASP.NET Core MVC is a framework to build web applications using the Model-View-Controller pattern. Controller handles request, Model carries data, and View (Razor) renders HTML. It is very useful for server-rendered websites.",
+        qna: [
+          {
+            tag: "why",
+            q: "Why we use MVC in .NET?",
+            a: "MVC gives a clean separation. Controller contains request logic, model contains data/validation, and view shows UI. So code becomes structured and easy to maintain."
+          },
+          {
+            tag: "how",
+            q: "What is the difference between MVC and Web API?",
+            a: "MVC mainly returns Views (HTML) for browser pages. Web API mainly returns JSON for frontend apps/mobile. In ASP.NET Core both can live in same project, but purpose is different."
+          },
+          {
+            tag: "how",
+            q: "What is Razor View?",
+            a: "Razor is the view engine. It allows us to write HTML with C# code using @ syntax. It is used to generate server-side HTML pages."
+          },
+          {
+            tag: "scenario",
+            q: "You need a server-side rendered admin panel. What will you choose?",
+            a: "MVC is a good fit because it can render HTML with Razor and handle forms, validations, and server-side navigation easily."
+          },
+          {
+            tag: "how",
+            q: "How do you do model validation in MVC?",
+            a: "We add data annotations like [Required], [StringLength] on model. In controller we check ModelState.IsValid. If invalid, we return View(model) with errors shown in UI."
+          },
+          {
+            tag: "advanced",
+            q: "What are action filters?",
+            a: "Filters run before/after action methods for cross-cutting concerns like logging, validation, exception handling. They keep controller actions clean."
+          }
+        ],
+        basic_code: "// Program.cs\nbuilder.Services.AddControllersWithViews();\n\napp.UseStaticFiles();\napp.UseRouting();\n\napp.MapControllerRoute(\n  name: 'default',\n  pattern: '{controller=Home}/{action=Index}/{id?}');\n\n// HomeController.cs\nusing Microsoft.AspNetCore.Mvc;\n\npublic class HomeController : Controller\n{\n  public IActionResult Index()\n  {\n    return View();\n  }\n}\n\n// Views/Home/Index.cshtml\n@{ ViewData['Title'] = 'Home'; }\n<h1>Hello from MVC</h1>",
+        best_interview_answer: "ASP.NET Core MVC is used for server-rendered web apps following Model-View-Controller. Controllers handle requests, models represent data + validation, and Razor views generate HTML. It is great for admin panels, websites, and apps where SSR is preferred.",
+        advanced_point: "Use filters for cross-cutting concerns, partial views/view components for reusable UI, and tag helpers for clean HTML. You can combine MVC with Identity for auth and areas for modular structure."
+      }
+    ];
+
+    /* ── Topic color map ──────────────────────────── */
+    const topicColors = {
+      'Dependency Injection': { bg: 'var(--purple-soft)', color: 'var(--purple)', icon: 'DI' },
+      'RxJS': { bg: 'var(--blue-soft)', color: 'var(--blue)', icon: 'Rx' },
+      'Lifecycle Hooks': { bg: 'var(--green-soft)', color: 'var(--green)', icon: 'LH' },
+      'Routing': { bg: 'var(--yellow-soft)', color: 'var(--yellow)', icon: 'Rt' },
+      'Signals (Angular 17)': { bg: 'var(--accent-soft)', color: 'var(--accent)', icon: 'Sg' },
+      'Change Detection': { bg: 'var(--blue-soft)', color: 'var(--blue)', icon: 'CD' },
+      'Guards': { bg: 'var(--green-soft)', color: 'var(--green)', icon: 'Gd' },
+      'Forms (Reactive + Template-driven)': { bg: 'var(--purple-soft)', color: 'var(--purple)', icon: 'Fm' },
+      'Standalone Components': { bg: 'var(--yellow-soft)', color: 'var(--yellow)', icon: 'SC' },
+      'HttpClient & Interceptors': { bg: 'var(--accent-soft)', color: 'var(--accent)', icon: 'HI' },
+      'Pipes': { bg: 'var(--green-soft)', color: 'var(--green)', icon: 'Pi' },
+      'Directives': { bg: 'var(--blue-soft)', color: 'var(--blue)', icon: 'Di' },
+      'State Management (NgRx/Signals)': { bg: 'var(--purple-soft)', color: 'var(--purple)', icon: 'SM' },
+      'ASP.NET Core Web API': { bg: 'var(--yellow-soft)', color: 'var(--yellow)', icon: 'WA' },
+      'Entity Framework Core': { bg: 'var(--accent-soft)', color: 'var(--accent)', icon: 'EF' },
+      'Middleware Pipeline': { bg: 'var(--green-soft)', color: 'var(--green)', icon: 'MW' },
+      'LINQ & Collections': { bg: 'var(--blue-soft)', color: 'var(--blue)', icon: 'LQ' },
+      'C# OOP (Class / Interface / Abstract)': { bg: 'var(--purple-soft)', color: 'var(--purple)', icon: 'OP' },
+      'Value Types vs Reference Types': { bg: 'var(--yellow-soft)', color: 'var(--yellow)', icon: 'VR' },
+      'Async/Await & Task': { bg: 'var(--green-soft)', color: 'var(--green)', icon: 'AT' },
+      'Delegates & Events': { bg: 'var(--accent-soft)', color: 'var(--accent)', icon: 'DE' },
+      'Exception Handling & IDisposable (using)': { bg: 'var(--blue-soft)', color: 'var(--blue)', icon: 'EX' },
+      'Generics & Collections in C#': { bg: 'var(--purple-soft)', color: 'var(--purple)', icon: 'GC' },
+      'Angular Testing (Jasmine/Jest)': { bg: 'var(--yellow-soft)', color: 'var(--yellow)', icon: 'TS' },
+      'Performance Optimization': { bg: 'var(--green-soft)', color: 'var(--green)', icon: 'PF' },
+      'Angular Security': { bg: 'var(--accent-soft)', color: 'var(--accent)', icon: 'SC' },
+      'Angular SSR (Server-Side Rendering)': { bg: 'var(--purple-soft)', color: 'var(--purple)', icon: 'SR' },
+      'JWT Authentication & Authorization': { bg: 'var(--accent-soft)', color: 'var(--accent)', icon: 'JA' },
+      'Dependency Injection & Service Lifetimes': { bg: 'var(--blue-soft)', color: 'var(--blue)', icon: 'DL' },
+      'Logging & Configuration (Options Pattern)': { bg: 'var(--green-soft)', color: 'var(--green)', icon: 'LG' },
+      'Background Services (IHostedService)': { bg: 'var(--yellow-soft)', color: 'var(--yellow)', icon: 'BG' },
+      'ASP.NET Core MVC': { bg: 'var(--purple-soft)', color: 'var(--purple)', icon: 'MV' }
+    };
+
+    const bottomFieldConfig = [
+      { key: 'basic_code', label: 'Basic Code', color: '', full: true, isCode: true },
+      { key: 'best_interview_answer', label: 'Best Interview Answer', color: 'var(--yellow)', full: true },
+      { key: 'advanced_point', label: 'Advanced Point', color: 'var(--accent)', full: true }
+    ];
+
+    const container = document.getElementById('topics-container');
+    const searchInput = document.getElementById('search-input');
+    const resultsCount = document.getElementById('results-count');
+    const searchBar = document.getElementById('searchBar');
+    const micButton = document.getElementById('mic-button');
+    const speechStatus = document.getElementById('speech-status');
+
+    function escapeHtml(str) {
+      const d = document.createElement('div');
+      d.textContent = str;
+      return d.innerHTML;
+    }
+
+    function highlightSyntax(code) {
+      let html = escapeHtml(code);
+      html = html.replace(/(\/\/.*)/g, '<span class="cm">$1</span>');
+      html = html.replace(/(&#39;[^&#]*?(?:&#39;)|'[^']*?')/g, '<span class="str">$1</span>');
+      html = html.replace(/(&quot;[^&]*?&quot;|"[^"]*?")/g, '<span class="str">$1</span>');
+      html = html.replace(/(`[^`]*?`)/g, '<span class="str">$1</span>');
+      html = html.replace(/@(\w+)/g, '<span class="dc">@$1</span>');
+      html = html.replace(/\b(import|from|export|const|let|var|return|class|interface|implements|extends|new|this|if|else|function|constructor|private|public|readonly|true|false|void|any|string|number|boolean)\b/g, '<span class="kw">$1</span>');
+      return html;
+    }
+
+    function buildFieldHtml(cfg, value) {
+      if (cfg.isCode) {
+        return `<div class="field field-full">
+      <div class="field-code">
+        <div class="code-header">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <span>TypeScript</span>
+        </div>
+        <pre><code>${highlightSyntax(value)}</code></pre>
+      </div>
+    </div>`;
+      }
+      const fullClass = cfg.full ? ' field-full' : '';
+      return `<div class="field${fullClass}">
+    <div class="field-label"><span class="dot" style="background:${cfg.color}"></span> ${cfg.label}</div>
+    <div class="field-value">${escapeHtml(value)}</div>
+  </div>`;
+    }
+
+    function buildQnaHtml(qnaList) {
+      if (!qnaList || qnaList.length === 0) return '';
+
+      const tagLabels = { why: 'Why', how: 'How', when: 'When', scenario: 'Scenario' };
+
+      const items = qnaList.map(item => {
+        const tagClass = 'tag-' + item.tag;
+        const tagLabel = tagLabels[item.tag] || item.tag;
+        return `<div class="qna-item">
+        <div class="qna-question-row">
+          <span class="qna-tag ${tagClass}">${tagLabel}</span>
+          <span class="qna-question-text">${escapeHtml(item.q)}</span>
+        </div>
+        <div class="qna-answer-row">
+          <div class="qna-answer-label">Answer</div>
+          <div class="qna-answer-text">${escapeHtml(item.a)}</div>
+        </div>
+      </div>`;
+      }).join('');
+
+      return `<div class="qna-section">
+      <div class="qna-section-title">Interview Q&A</div>
+      ${items}
+    </div>`;
+    }
+
+    function renderTopics(topics) {
+      if (topics.length === 0) {
+        container.innerHTML = `<div class="no-results">
+      <div class="no-results-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          <line x1="8" y1="11" x2="14" y2="11"></line>
+        </svg>
+      </div>
+      <h3>No topics found</h3>
+      <p>Try a different search term</p>
+    </div>`;
+        resultsCount.innerHTML = '<span>0</span> topics';
+        return;
+      }
+
+      resultsCount.innerHTML = `<span>${topics.length}</span> topic${topics.length !== 1 ? 's' : ''} found`;
+
+      container.innerHTML = topics.map((t, i) => {
+        const tc = topicColors[t.topic] || { bg: 'var(--accent-soft)', color: 'var(--accent)', icon: '?' };
+        const bottomFieldsHtml = bottomFieldConfig.map(cfg => buildFieldHtml(cfg, t[cfg.key])).join('');
+        const qnaHtml = buildQnaHtml(t.qna);
+
+        const headerId = `card-header-${i}`;
+        const bodyId = `card-body-${i}`;
+
+        return `<div class="card" data-index="${i}">
+      <button class="card-header" type="button" id="${headerId}" aria-expanded="false" aria-controls="${bodyId}" onclick="toggleCard(this)">
+        <div class="topic-icon" style="background:${tc.bg};color:${tc.color}">${tc.icon}</div>
+        <div class="card-header-text">
+          <span class="topic-name">${escapeHtml(t.topic)}</span>
+          <span class="topic-definition">${escapeHtml(t.definition)}</span>
+        </div>
+        <div class="card-header-right">
+          <span class="badge-interview">Interview</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+      </button>
+      <div class="card-body" id="${bodyId}" role="region" aria-labelledby="${headerId}">
+        <div class="card-body-inner">
+          <div class="definition-block">
+            <div class="def-label">Definition</div>
+            <div class="def-text">${escapeHtml(t.definition)}</div>
+          </div>
+          ${qnaHtml}
+          <div class="fields-grid">
+            ${bottomFieldsHtml}
+          </div>
+        </div>
+      </div>
+    </div>`;
+      }).join('');
+    }
+
+    function toggleCard(header) {
+      const card = header.parentElement;
+      const wasOpen = card.classList.contains('open');
+
+      const isOpen = card.classList.toggle('open');
+      header.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+
+      if (!wasOpen) {
+        const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        setTimeout(() => {
+          card.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'nearest' });
+        }, 100);
+      }
+    }
+
+    function filterTopics(query) {
+      const normalize = (s) => (s || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      const stopwords = new Set([
+        'tell', 'me', 'about', 'please', 'plz', 'explain', 'what', 'is', 'are', 'was', 'were',
+        'in', 'on', 'for', 'the', 'a', 'an', 'and', 'or', 'to', 'of', 'with', 'give', 'some',
+        'show', 'search', 'find', 'topic', 'topics', 'question', 'questions', 'answer', 'answers'
+      ]);
+
+      const qn = normalize(query);
+      if (!qn) return angularTopics;
+
+      const tokens = qn
+        .split(' ')
+        .map(t => t.trim())
+        .filter(t => t.length > 1 && !stopwords.has(t));
+
+      if (tokens.length === 0) return angularTopics;
+
+      return angularTopics.filter(t => {
+        const qnaText = (t.qna || []).map(item => `${item.q || ''} ${item.a || ''}`).join(' ');
+        const haystack = normalize(`${t.topic} ${t.definition} ${t.best_interview_answer} ${qnaText}`);
+        return tokens.every(tok => haystack.includes(tok));
+      });
+    }
+
+    /* ── Auto-resize textarea ── */
+    function autoResize() {
+      searchInput.style.height = 'auto';
+      searchInput.style.height = Math.min(searchInput.scrollHeight, 180) + 'px';
+    }
+
+    const clearButton = document.getElementById('clear-button');
+
+    function toggleClearButton() {
+      const hasValue = searchInput.value.trim().length > 0;
+      clearButton.disabled = !hasValue;
+    }
+
+    searchInput.addEventListener('input', function () {
+      autoResize();
+      toggleClearButton();
+      if (!isListening) {
+        renderTopics(filterTopics(this.value));
+      }
+    });
+
+    clearButton.addEventListener('click', function () {
+      if (typeof stopListeningSilent === 'function') {
+        stopListeningSilent();
+      }
+      setSearchValue('');
+      renderTopics(angularTopics);
+      searchInput.focus();
+    });
+
+    toggleClearButton();
+
+    searchInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && !e.shiftKey) e.preventDefault();
+    });
+
+    /* ── Speech Recognition ── */
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition = null;
+    let micStream = null;        /* persistent getUserMedia stream */
+    let isListening = false;
+    let wantListening = false;
+    let baseText = '';
+    let confirmedSpeech = '';
+
+    const listeningBadge = document.getElementById('listening-badge');
+    const listeningLabel = document.getElementById('listening-label');
+
+    function setSpeechStatus(text) {
+      speechStatus.textContent = text || '';
+    }
+
+    function setSearchValue(val) {
+      searchInput.value = val;
+      autoResize();
+      toggleClearButton();
+    }
+
+    function showListeningUI(on) {
+      isListening = on;
+      micButton.classList.toggle('listening', on);
+      micButton.setAttribute('aria-pressed', on ? 'true' : 'false');
+      listeningBadge.classList.toggle('active', on);
+      if (on) {
+        listeningLabel.textContent = 'Listening...';
+        setSpeechStatus('');
+      }
+    }
+
+    function stopListeningSilent() {
+      wantListening = false;
+      try { recognition && recognition.abort(); } catch (_) { }
+      try { listeningLabel && (listeningLabel.textContent = 'Listening...'); } catch (_) { }
+      showListeningUI(false);
+      setSpeechStatus('');
+    }
+
+    function stopListening() {
+      wantListening = false;
+      try { recognition && recognition.abort(); } catch (_) { }
+      const finalVal = searchInput.value.trim();
+      setSearchValue(finalVal);
+      renderTopics(filterTopics(finalVal));
+      showListeningUI(false);
+      if (finalVal) setSpeechStatus('Done — click mic to speak again');
+    }
+
+    /* Acquire mic permission once via getUserMedia (sticky permission).
+       Immediately release the stream so SpeechRecognition can use the mic. */
+    async function ensureMicPermission() {
+      if (micStream) return true;
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        /* Stop all tracks immediately — we only needed the permission grant */
+        stream.getTracks().forEach(function (track) { track.stop(); });
+        micStream = true;  /* just a flag now */
+        return true;
+      } catch (err) {
+        setSpeechStatus('Microphone access denied. Please allow mic permission and try again.');
+        return false;
+      }
+    }
+
+    async function startListening() {
+      if (!recognition) return;
+      /* Step 1: get mic permission (only prompts the very first time) */
+      const allowed = await ensureMicPermission();
+      if (!allowed) return;
+
+      /* Step 2: start recognition — no permission prompt since mic is already allowed */
+      baseText = searchInput.value.trim();
+      confirmedSpeech = '';
+      wantListening = true;
+      try {
+        recognition.start();
+      } catch (e) {
+        showListeningUI(true);
+      }
+    }
+
+    if (!SpeechRecognition) {
+      micButton.disabled = true;
+      setSpeechStatus('Voice search not supported. Please use Chrome or Edge.');
+    } else {
+      recognition = new SpeechRecognition();
+      recognition.lang = 'en-IN';
+      recognition.interimResults = true;
+      recognition.continuous = true;
+      recognition.maxAlternatives = 1;
+
+      recognition.onstart = function () {
+        showListeningUI(true);
+      };
+
+      recognition.onresult = function (event) {
+        let finalParts = '';
+        let interimParts = '';
+
+        for (let i = 0; i < event.results.length; i++) {
+          const txt = event.results[i][0].transcript;
+          if (event.results[i].isFinal) {
+            finalParts += txt;
+          } else {
+            interimParts += txt;
+          }
+        }
+
+        confirmedSpeech = finalParts.trim();
+        const interim = interimParts.trim();
+
+        /* Build live text: base + confirmed + interim */
+        let display = baseText;
+        if (confirmedSpeech) {
+          display = display ? display + ' ' + confirmedSpeech : confirmedSpeech;
+        }
+        if (interim) {
+          display = display ? display + ' ' + interim : interim;
+        }
+
+        /* Show text live in the textarea */
+        setSearchValue(display);
+
+        /* Update badge label */
+        if (interim) {
+          listeningLabel.textContent = 'Hearing: ' + interim;
+        } else {
+          listeningLabel.textContent = 'Listening...';
+        }
+
+        /* Filter topics on whatever text we have (confirmed + interim) */
+        const searchQ = display.trim();
+        if (searchQ) {
+          renderTopics(filterTopics(searchQ));
+        } else {
+          renderTopics(angularTopics);
+        }
+      };
+
+      recognition.onerror = function (event) {
+        /* no-speech is harmless — keep listening */
+        if (event.error === 'no-speech') {
+          listeningLabel.textContent = 'Speak now...';
+          return;
+        }
+        if (event.error === 'aborted') return;
+        if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+          wantListening = false;
+          showListeningUI(false);
+          setSpeechStatus('Microphone blocked. Click the lock icon in the address bar → allow Microphone → refresh.');
+          return;
+        }
+        stopListening();
+        setSpeechStatus('Voice error: ' + event.error);
+      };
+
+      recognition.onend = function () {
+        if (wantListening) {
+          /* Auto-restart without new permission prompt (mic already authorized via getUserMedia) */
+          setTimeout(function () {
+            if (!wantListening) return;
+            try {
+              recognition.start();
+            } catch (_) {
+              stopListening();
+            }
+          }, 150);
+          return;
+        }
+        showListeningUI(false);
+      };
+
+      micButton.addEventListener('click', function () {
+        if (isListening || wantListening) {
+          stopListening();
+        } else {
+          startListening();
+        }
+      });
+    }
+
+    /* Keyboard shortcut: / to focus search */
+    document.addEventListener('keydown', function (e) {
+      if (e.key === '/' && document.activeElement !== searchInput) {
+        e.preventDefault();
+        searchInput.focus();
+      }
+      if (e.key === 'Escape' && document.activeElement === searchInput) {
+        searchInput.blur();
+      }
+    });
+
+    /* Scroll shadow on search bar */
+    window.addEventListener('scroll', function () {
+      searchBar.classList.toggle('scrolled', window.scrollY > 80);
+    }, { passive: true });
+
+    renderTopics(angularTopics);
+  </script>
+</body>
+
+</html>
